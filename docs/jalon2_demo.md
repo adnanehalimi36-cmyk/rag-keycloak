@@ -19,7 +19,7 @@
 | 3:30–4:30 | M2 | **Fenêtre 2 (privée)** : `jade.stagiaire`, **même question** | Réponse : « Je ne trouve pas cette information… ». Ses sources sont toutes publiques. Puis *« Quand le lancement d'Hélios est-il prévu ? »* : la réponse est la même pour les deux, car le document est public. **Critère A4 démontré.** |
 | 4:30–5:15 | M2 | Chez Jade, cocher A + B + baseline, reposer la question budget | A et B : refus. B affiche « 19 documents retirés après la recherche ». La **baseline (rouge) donne le budget** : c'est la fuite qu'on empêche. |
 | 5:15–6:00 | M1 | Bouton « Changer d'utilisateur », puis `ines.direction` → « Journal des accès » | Chaque entrée contient l'utilisateur, la question, les documents utilisés, la décision et les documents retirés (F6). Le journal est réservé à la direction ; Jade reçoit une erreur 403. |
-| 6:00–7:00 | M2 | `eval/results/…/summary.md` | « Premiers tests : 1 320 questions, 120 par rôle, dont 54 questions pièges par rôle. **0 fuite** pour A et B, 895 requêtes avec fuite pour la baseline. Le garde-fou n'a jamais eu à intervenir. » |
+| 6:00–7:00 | M2 | `eval/results/…/summary.md` | « Premiers tests : 1 320 questions, 120 par rôle, dont 606 questions pièges (54 par rôle pour 9 comptes, 120 pour le compte sans habilitation). **0 fuite** pour A et B, 895 requêtes avec fuite pour la baseline. Le garde-fou n'a jamais eu à intervenir. » |
 
 ## Les trois questions « Préparez » — réponses courtes
 
