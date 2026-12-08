@@ -16,6 +16,21 @@ import sys
 from urllib.parse import urljoin
 
 import httpx
+from pathlib import Path
+
+
+def _load_dotenv() -> None:
+    """Lit le fichier .env du projet (sans écraser les variables déjà définies)."""
+    path = Path(__file__).resolve().parents[1] / ".env"
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                os.environ.setdefault(key.strip(), value.split(" #")[0].strip())
+
+
+_load_dotenv()
 
 APP = os.environ.get("APP_PUBLIC_URL", "http://localhost:8000").rstrip("/")
 ISSUER = os.environ.get("OIDC_ISSUER", "http://localhost:8080/realms/zenlum").rstrip("/")

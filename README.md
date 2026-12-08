@@ -13,26 +13,28 @@ Un assistant documentaire (RAG) qui ne recherche et ne cite que les documents qu
 
 ## Installation (une commande)
 
-Prérequis : Docker et Docker Compose v2, environ 8 Go de RAM libre et 6 Go de disque.
+Prérequis : Docker Desktop (Compose 2.20 ou plus). Le mode complet demande environ 8 Go de mémoire libre ; en dessous, utiliser le mode léger.
 
-```bash
-./run.sh
-```
+| Système | Mode complet (Ollama : bge-m3 + qwen2.5:3b) | Mode léger (sans modèle à télécharger) |
+|---|---|---|
+| Windows | `powershell -ExecutionPolicy Bypass -File .\run.ps1` | `powershell -ExecutionPolicy Bypass -File .\run.ps1 -Leger` |
+| Linux, macOS | `./run.sh` | `./run.sh --leger` |
 
 Le script crée `.env` avec des secrets aléatoires, puis :
-1. démarre Keycloak (le realm est importé automatiquement), Qdrant et Ollama ;
-2. télécharge les modèles (une seule fois) ;
-3. indexe le corpus et lance l'application.
+1. démarre Keycloak (le realm est importé automatiquement), Qdrant et, en mode complet, Ollama ;
+2. indexe le corpus et lance l'application.
 
 - Application : <http://localhost:8000> · Keycloak : <http://localhost:8080> (administrateur : voir `.env`)
 - Comptes de démonstration : voir le tableau de la page d'accueil ; mot de passe commun = `DEMO_USER_PASSWORD` dans `.env`.
 
-Sans `run.sh` : `cp .env.example .env`, remplacer les `change-moi`, puis `docker compose up -d --build`.
+**Tester pas à pas :** [`GUIDE_TEST.md`](GUIDE_TEST.md) donne 10 tests manuels avec le résultat attendu pour chacun, les tests automatiques et le dépannage.
+
+**Sans rien installer :** `webdemo/` contient une démo navigateur. Elle reproduit le moteur Python, ce que vérifie `node scripts/check_web_engine.js` : 5 280 récupérations identiques. Pour la servir en local : `python -m http.server -d webdemo`.
 
 ## Démonstration
 
 - Interface web : se connecter avec `farid.rd`, puis « Changer d'utilisateur » vers `jade.stagiaire`. Poser la même question : *« Quel est le budget total du projet Hélios pour 2027 ? »*.
-- Terminal (sur la machine hôte) : `pip install httpx`, `set -a; . ./.env; set +a`, puis `python scripts/demo_a4.py farid.rd jade.stagiaire`
+- Terminal (sur la machine hôte) : `pip install httpx`, puis `python scripts/demo_a4.py farid.rd jade.stagiaire` (le script lit `.env` lui-même)
 - Script de soutenance minuté et réponses aux questions du jury : [`docs/jalon2_demo.md`](docs/jalon2_demo.md)
 
 ## Évaluation (tracée, N5)
@@ -46,7 +48,7 @@ Chaque run crée `eval/results/<date>_<commit>/` (`run.json`, `metrics.json`, `s
 
 Tests :
 - `docker compose exec app python -m pytest /srv/tests` (règle de droits, équivalence exhaustive entre filtre Qdrant et règle Python) ;
-- sur l'hôte, avec le `.env` chargé comme ci-dessus : `python scripts/e2e_check.py` (20 vérifications de bout en bout, dont 7 attaques).
+- sur l'hôte : `python scripts/e2e_check.py` (20 vérifications de bout en bout, dont 7 attaques ; le script lit `.env` lui-même).
 
 Sous Linux, si l'écriture dans `logs/` ou `eval/results/` est refusée : `sudo chown -R 1000:1000 logs eval/results` (le conteneur tourne avec l'utilisateur non privilégié `rag`, UID 1000).
 

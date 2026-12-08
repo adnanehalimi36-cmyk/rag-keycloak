@@ -1,5 +1,7 @@
 # Pile complète : Keycloak + Qdrant + Ollama + ingestion + application.
-# Lancement : ./run.sh   (ou : cp .env.example .env ; éditer ; docker compose up -d --build)
+# Lancement : ./run.sh (Linux, macOS) ou .\run.ps1 (Windows) ; ajouter --leger / -Leger pour le mode léger.
+# Mode complet : COMPOSE_PROFILES=llm dans .env (Ollama, bge-m3, qwen2.5:3b).
+# Mode léger   : COMPOSE_PROFILES vide, EMBED_BACKEND=hashing, LLM_BACKEND=extractive (aucun modèle à télécharger).
 name: rag-keycloak
 
 services:
@@ -36,6 +38,7 @@ services:
 
   ollama:
     image: ollama/ollama:0.13.5
+    profiles: ["llm"]
     volumes: [ollama_data:/root/.ollama]
     ports: ["11434:11434"]
     # Avec une carte NVIDIA, décommenter :
@@ -43,6 +46,7 @@ services:
 
   ollama-pull:          # télécharge les modèles une seule fois (volume persistant)
     image: ollama/ollama:0.13.5
+    profiles: ["llm"]
     depends_on: [ollama]
     environment:
       OLLAMA_HOST: http://ollama:11434
@@ -65,7 +69,7 @@ services:
     volumes: ["./logs:/srv/logs"]
     depends_on:
       qdrant: {condition: service_started}
-      ollama-pull: {condition: service_completed_successfully}
+      ollama-pull: {condition: service_completed_successfully, required: false}   # absent en mode léger
     restart: "no"
 
   app:
