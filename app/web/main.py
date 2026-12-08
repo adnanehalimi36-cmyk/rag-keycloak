@@ -26,7 +26,7 @@ from rag.config import Settings
 from rag.identity import TokenError, TokenVerifier
 from rag.personas import PERSONAS
 from rag.pipeline import RagService
-from rag.policy import Principal
+from rag.policy import LEVELS, Principal, is_authorized
 from rag.strategies import LABELS, SAFE_STRATEGIES
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +34,9 @@ settings = Settings()
 app = FastAPI(title="RAG à droits d'accès – Zenlum", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
+
+DEPT_NAMES = {"RH": "Ressources humaines", "FIN": "Finance", "JUR": "Juridique",
+              "RD": "Recherche et développement", "IT": "Informatique", "COM": "Commercial"}
 
 verifier = TokenVerifier(settings.oidc_issuer, settings.oidc_internal_base, settings.oidc_audience)
 _rag: RagService | None = None
@@ -207,8 +210,13 @@ def current_principal(request: Request) -> Principal | None:
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
     p = current_principal(request)
+    reg = rag().registry
+    total = len(reg)
+    accessible = sum(1 for _id, (deps, lvl) in reg._entries.items() if is_authorized(p, deps, lvl)) if p else 0
     return templates.TemplateResponse(request, "index.html", {
         "user": p.describe() if p else None,
+        "accessible": accessible, "total_docs": total,
+        "dept_names": DEPT_NAMES, "levels": LEVELS,
         "strategies": [(s, LABELS[s]) for s in allowed_strategies()],
         "personas": [x for x in PERSONAS],
         "is_auditor": bool(p and "direction" in p.roles),

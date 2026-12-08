@@ -73,7 +73,7 @@ def login(page, username, note):
 def ask(page, question, strategies=("prefilter",)):
     for box in page.query_selector_all("input[name=strategy]"):
         if box.is_checked() != (box.get_attribute("value") in strategies):
-            box.click()
+            box.evaluate("e => e.click()")
     page.locator("#question").fill("")
     page.locator("#question").type(question, delay=28)
     page.wait_for_timeout(400)
@@ -133,6 +133,7 @@ def main():
         caption(page, "7. La direction consulte le journal des accès", 2500)
         page.click("text=Changer d'utilisateur")
         login(page, "ines.direction", "Inès, directrice générale (rôle direction)")
+        page.click("text=Journal des accès")
         page.click("#load-audit")
         page.wait_for_selector("#audit table")
         page.locator("#audit").scroll_into_view_if_needed()

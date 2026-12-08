@@ -36,6 +36,8 @@ Le script crée `.env` avec des secrets aléatoires, puis :
 - Interface web : se connecter avec `farid.rd`, puis « Changer d'utilisateur » vers `jade.stagiaire`. Poser la même question : *« Quel est le budget total du projet Hélios pour 2027 ? »*.
 - Terminal (sur la machine hôte) : `pip install httpx`, puis `python scripts/demo_a4.py farid.rd jade.stagiaire` (le script lit `.env` lui-même)
 - Script de soutenance minuté et réponses aux questions du jury : [`docs/jalon2_demo.md`](docs/jalon2_demo.md)
+- Agent minimal (démo du jalon 1, chaque appel d'outil et de modèle affiché) : `docker compose exec app python /srv/scripts/agent_minimal.py jade.stagiaire`, puis la même commande avec `--strategie baseline` ; `--jeton` utilise un vrai jeton Keycloak.
+- Chaque ligne de la fiche des jalons 1 et 2 et sa preuve dans le dépôt : [`docs/jalons_checklist.md`](docs/jalons_checklist.md)
 
 ## Évaluation (tracée, N5)
 
