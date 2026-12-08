@@ -53,6 +53,10 @@ Tests :
 
 Sous Linux, si l'écriture dans `logs/` ou `eval/results/` est refusée : `sudo chown -R 1000:1000 logs eval/results` (le conteneur tourne avec l'utilisateur non privilégié `rag`, UID 1000).
 
+## Travailler à deux avec Git
+
+Voir [`CONTRIBUER.md`](CONTRIBUER.md) : installation, commandes de chaque jour, premiers commits de chaque membre.
+
 ## Arborescence
 
 ```
