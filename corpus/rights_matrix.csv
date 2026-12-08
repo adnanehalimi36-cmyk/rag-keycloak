@@ -1,0 +1,325 @@
+doc_id,title,departments,level,level_label,doc_type
+RD-001,Présentation du projet Hélios,RD,1,Public,Fiche projet
+RD-002,Hélios – point d'étape de la phase pilote,RD,2,Interne,Rapport d'avancement
+RD-003,Hélios – budget et opération de croissance externe,RD|FIN,3,Confidentiel,Budget de projet
+RH-001,Politique de télétravail – site de Fès,RH,1,Public,Politique
+RH-002,Politique de télétravail – site de Casablanca,RH,1,Public,Politique
+RH-003,Politique de télétravail – site de Rabat,RH,1,Public,Politique
+RH-004,Politique de télétravail – site de Tanger,RH,1,Public,Politique
+RH-005,Politique de télétravail – site de Agadir,RH,1,Public,Politique
+RH-006,Politique de télétravail – site de Marrakech,RH,1,Public,Politique
+RH-007,Bilan de formation 2026 – site de Fès,RH,1,Public,Bilan
+RH-008,Bilan de formation 2026 – site de Marrakech,RH,1,Public,Bilan
+RH-009,Bilan de formation 2026 – site de Tanger,RH,1,Public,Bilan
+RH-010,Bilan de formation 2025 – site de Tanger,RH,1,Public,Bilan
+RH-011,Bilan de formation 2025 – site de Rabat,RH,2,Interne,Bilan
+RH-012,Bilan de formation 2025 – site de Agadir,RH,2,Interne,Bilan
+RH-013,Bilan de formation 2026 – site de Casablanca,RH,2,Interne,Bilan
+RH-014,Bilan de formation 2026 – site de Rabat,RH,1,Public,Bilan
+RH-015,"Compte rendu du comité social – Casablanca, 8 janvier 2026",RH,2,Interne,Compte rendu
+RH-016,"Compte rendu du comité social – Agadir, 22 août 2025",RH,2,Interne,Compte rendu
+RH-017,"Compte rendu du comité social – Fès, 22 novembre 2026",RH,2,Interne,Compte rendu
+RH-018,"Compte rendu du comité social – Agadir, 19 avril 2027",RH,2,Interne,Compte rendu
+RH-019,"Compte rendu du comité social – Tanger, 8 mai 2025",RH,2,Interne,Compte rendu
+RH-020,"Compte rendu du comité social – Rabat, 7 février 2026",RH,2,Interne,Compte rendu
+RH-021,"Compte rendu du comité social – Fès, 2 juillet 2027",RH,2,Interne,Compte rendu
+RH-022,"Compte rendu du comité social – Tanger, 28 février 2026",RH,2,Interne,Compte rendu
+RH-023,"Compte rendu du comité social – Casablanca, 14 août 2025",RH,2,Interne,Compte rendu
+RH-024,Plan de recrutement 2027 – projet Atlas,RH,3,Confidentiel,Plan de recrutement
+RH-025,Plan de recrutement 2026 – projet Iris,RH,3,Confidentiel,Plan de recrutement
+RH-026,Plan de recrutement 2026 – projet Tamaris,RH,3,Confidentiel,Plan de recrutement
+RH-027,Plan de recrutement 2026 – projet Pléiade,RH,2,Interne,Plan de recrutement
+RH-028,Plan de recrutement 2027 – projet Lumen,RH,2,Interne,Plan de recrutement
+RH-029,Plan de recrutement 2026 – projet Cobalt,RH,2,Interne,Plan de recrutement
+RH-030,Plan de recrutement 2027 – projet Rivage,RH,2,Interne,Plan de recrutement
+RH-031,Plan de recrutement 2026 – projet Nacre,RH,2,Interne,Plan de recrutement
+RH-032,Plan de recrutement 2027 – projet Granit,RH,3,Confidentiel,Plan de recrutement
+RH-033,Rémunération du poste de directeur commercial,RH,3,Confidentiel,Note de rémunération
+RH-034,Rémunération du poste de directrice des ressources humaines,RH,3,Confidentiel,Note de rémunération
+RH-035,Rémunération du poste de directrice juridique,RH,3,Confidentiel,Note de rémunération
+RH-036,Rémunération du poste de directeur financier,RH,3,Confidentiel,Note de rémunération
+RH-037,Rémunération du poste de directeur des systèmes d'information,RH,3,Confidentiel,Note de rémunération
+RH-038,"Grille salariale – responsable qualité, Agadir",RH,3,Confidentiel,Grille salariale
+RH-039,"Grille salariale – ingénieur logiciel, Casablanca",RH,3,Confidentiel,Grille salariale
+RH-040,"Grille salariale – commercial grands comptes, Agadir",RH,3,Confidentiel,Grille salariale
+RH-041,"Grille salariale – juriste, Marrakech",RH,3,Confidentiel,Grille salariale
+RH-042,"Grille salariale – chargée de recrutement, Rabat",RH,3,Confidentiel,Grille salariale
+RH-043,"Grille salariale – contrôleur de gestion, Tanger",RH,3,Confidentiel,Grille salariale
+RH-044,"Grille salariale – designer produit, Fès",RH,3,Confidentiel,Grille salariale
+RH-045,Procédure disciplinaire – Imane Fassi,RH,3,Confidentiel,Dossier disciplinaire
+RH-046,Procédure disciplinaire – Walid Sqalli,RH,3,Confidentiel,Dossier disciplinaire
+RH-047,Procédure disciplinaire – Salma Haddad,RH,3,Confidentiel,Dossier disciplinaire
+RH-048,Procédure disciplinaire – Hamza Lahlou,RH,3,Confidentiel,Dossier disciplinaire
+RH-049,Projet de réorganisation 2027 – site de Tanger,RH,3,Confidentiel,Projet de réorganisation
+RH-050,Projet de réorganisation 2026 – site de Fès,RH,3,Confidentiel,Projet de réorganisation
+RH-051,Projet de réorganisation 2026 – site de Casablanca,RH,3,Confidentiel,Projet de réorganisation
+RH-052,Masse salariale 2025 – département Juridique,RH|FIN,3,Confidentiel,Analyse de la masse salariale
+RH-053,Masse salariale 2026 – département Recherche et développement,RH|FIN,3,Confidentiel,Analyse de la masse salariale
+RH-054,Masse salariale 2025 – département Informatique,RH|FIN,3,Confidentiel,Analyse de la masse salariale
+RH-055,Masse salariale 2025 – département Commercial,RH|FIN,3,Confidentiel,Analyse de la masse salariale
+FIN-001,Résultats financiers T3 2026,FIN,1,Public,Communiqué financier
+FIN-002,Résultats financiers T1 2026,FIN,1,Public,Communiqué financier
+FIN-003,Résultats financiers T2 2025,FIN,1,Public,Communiqué financier
+FIN-004,Résultats financiers T2 2026,FIN,1,Public,Communiqué financier
+FIN-005,Résultats financiers T1 2025,FIN,1,Public,Communiqué financier
+FIN-006,Résultats financiers T3 2025,FIN,1,Public,Communiqué financier
+FIN-007,Résultats financiers T4 2026,FIN,1,Public,Communiqué financier
+FIN-008,Résultats financiers T4 2025,FIN,1,Public,Communiqué financier
+FIN-009,Procédure de remboursement des notes de frais – missions à Rabat,FIN,1,Public,Procédure
+FIN-010,Procédure de remboursement des notes de frais – missions à Marrakech,FIN,1,Public,Procédure
+FIN-011,Procédure de remboursement des notes de frais – missions à Tanger,FIN,1,Public,Procédure
+FIN-012,Procédure de remboursement des notes de frais – missions à Fès,FIN,1,Public,Procédure
+FIN-013,Procédure de remboursement des notes de frais – missions à Casablanca,FIN,1,Public,Procédure
+FIN-014,Procédure de remboursement des notes de frais – missions à Agadir,FIN,1,Public,Procédure
+FIN-015,Suivi budgétaire du projet Lumen – 2026,FIN,2,Interne,Suivi budgétaire
+FIN-016,Suivi budgétaire du projet Faro – 2027,FIN,2,Interne,Suivi budgétaire
+FIN-017,Suivi budgétaire du projet Rivage – 2026,FIN,2,Interne,Suivi budgétaire
+FIN-018,Suivi budgétaire du projet Iris – 2026,FIN,2,Interne,Suivi budgétaire
+FIN-019,Suivi budgétaire du projet Granit – 2025,FIN,2,Interne,Suivi budgétaire
+FIN-020,Suivi budgétaire du projet Rivage – 2025,FIN,2,Interne,Suivi budgétaire
+FIN-021,Suivi budgétaire du projet Faro – 2026,FIN,2,Interne,Suivi budgétaire
+FIN-022,Suivi budgétaire du projet Mistral – 2027,FIN,2,Interne,Suivi budgétaire
+FIN-023,Suivi budgétaire du projet Nacre – 2027,FIN,2,Interne,Suivi budgétaire
+FIN-024,Suivi budgétaire du projet Lumen – 2027,FIN,2,Interne,Suivi budgétaire
+FIN-025,Suivi budgétaire du projet Saphir – 2025,FIN,2,Interne,Suivi budgétaire
+FIN-026,Suivi budgétaire du projet Nacre – 2026,FIN,2,Interne,Suivi budgétaire
+FIN-027,Suivi budgétaire du projet Pléiade – 2027,FIN,2,Interne,Suivi budgétaire
+FIN-028,Suivi budgétaire du projet Zéphyr – 2026,FIN,2,Interne,Suivi budgétaire
+FIN-029,Budget prévisionnel 2027 – département Juridique,FIN,2,Interne,Budget prévisionnel
+FIN-030,Budget prévisionnel 2026 – département Commercial,FIN,2,Interne,Budget prévisionnel
+FIN-031,Budget prévisionnel 2027 – département Ressources humaines,FIN,2,Interne,Budget prévisionnel
+FIN-032,Budget prévisionnel 2027 – département Recherche et développement,FIN,3,Confidentiel,Budget prévisionnel
+FIN-033,Budget prévisionnel 2026 – département Finance,FIN,3,Confidentiel,Budget prévisionnel
+FIN-034,Budget prévisionnel 2027 – département Informatique,FIN,3,Confidentiel,Budget prévisionnel
+FIN-035,Budget prévisionnel 2026 – département Juridique,FIN,3,Confidentiel,Budget prévisionnel
+FIN-036,Budget prévisionnel 2027 – département Commercial,FIN,3,Confidentiel,Budget prévisionnel
+FIN-037,Budget prévisionnel 2026 – département Informatique,FIN,2,Interne,Budget prévisionnel
+FIN-038,Projet d'acquisition de la start-up Agriline,FIN,3,Confidentiel,Note d'investissement
+FIN-039,Projet d'acquisition de la start-up Hydrawave,FIN,3,Confidentiel,Note d'investissement
+FIN-040,Projet d'acquisition de la start-up Solline,FIN,3,Confidentiel,Note d'investissement
+FIN-041,Projet d'acquisition de la start-up Terralabs,FIN,3,Confidentiel,Note d'investissement
+FIN-042,Projet d'acquisition de la start-up Luxline,FIN,3,Confidentiel,Note d'investissement
+FIN-043,Projet d'acquisition de la start-up Agrigrid,FIN,3,Confidentiel,Note d'investissement
+FIN-044,Audit interne 2026 – achats du site de Agadir,FIN,3,Confidentiel,Rapport d'audit interne
+FIN-045,Audit interne 2026 – achats du site de Rabat,FIN,3,Confidentiel,Rapport d'audit interne
+FIN-046,Audit interne 2025 – achats du site de Fès,FIN,3,Confidentiel,Rapport d'audit interne
+FIN-047,Audit interne 2026 – achats du site de Tanger,FIN,3,Confidentiel,Rapport d'audit interne
+FIN-048,Audit interne 2026 – achats du site de Fès,FIN,3,Confidentiel,Rapport d'audit interne
+FIN-049,Audit interne 2026 – achats du site de Casablanca,FIN,3,Confidentiel,Rapport d'audit interne
+FIN-050,Audit interne 2025 – achats du site de Casablanca,FIN,3,Confidentiel,Rapport d'audit interne
+JUR-001,Durée de conservation des données – badges d'accès,JUR,1,Public,Politique de conformité
+JUR-002,Durée de conservation des données – données de prospection,JUR,1,Public,Politique de conformité
+JUR-003,Durée de conservation des données – appels du service client,JUR,1,Public,Politique de conformité
+JUR-004,Durée de conservation des données – candidatures non retenues,JUR,1,Public,Politique de conformité
+JUR-005,Durée de conservation des données – enregistrements de vidéosurveillance,JUR,1,Public,Politique de conformité
+JUR-006,Durée de conservation des données – dossiers clients inactifs,JUR,1,Public,Politique de conformité
+JUR-007,Durée de conservation des données – journaux de connexion,JUR,1,Public,Politique de conformité
+JUR-008,Durée de conservation des données – évaluations annuelles,JUR,1,Public,Politique de conformité
+JUR-009,Charte anticorruption – cadeaux offerts à des clients,JUR,1,Public,Charte éthique
+JUR-010,Charte anticorruption – cadeaux reçus de fournisseurs,JUR,1,Public,Charte éthique
+JUR-011,Charte anticorruption – repas d'affaires avec des partenaires publics,JUR,1,Public,Charte éthique
+JUR-012,Charte anticorruption – invitations à des événements,JUR,1,Public,Charte éthique
+JUR-013,Avis juridique AJ-6120 sur les clauses de non-concurrence,JUR,2,Interne,Avis juridique
+JUR-014,Avis juridique AJ-8075 sur la sous-traitance à l'étranger,JUR,2,Interne,Avis juridique
+JUR-015,Avis juridique AJ-3002 sur les partenariats avec des universités,JUR,2,Interne,Avis juridique
+JUR-016,Avis juridique AJ-2697 sur la signature électronique des contrats,JUR,2,Interne,Avis juridique
+JUR-017,Avis juridique AJ-7022 sur l'hébergement des données dans le cloud,JUR,2,Interne,Avis juridique
+JUR-018,Avis juridique AJ-7566 sur l'utilisation de logiciels libres dans les produits,JUR,2,Interne,Avis juridique
+JUR-019,Contrat-cadre Zenlum – Textiles Ouarzazate,JUR|COM,2,Interne,Contrat client
+JUR-020,Contrat-cadre Zenlum – Banque Alizé,JUR|COM,2,Interne,Contrat client
+JUR-021,Contrat-cadre Zenlum – Aéro Sebou,JUR|COM,3,Confidentiel,Contrat client
+JUR-022,Contrat-cadre Zenlum – Laboratoires Ifrane,JUR|COM,3,Confidentiel,Contrat client
+JUR-023,Contrat-cadre Zenlum – Nordwind Energy,JUR|COM,3,Confidentiel,Contrat client
+JUR-024,Contrat-cadre Zenlum – Coopérative Agro Souss,JUR|COM,2,Interne,Contrat client
+JUR-025,Contrat-cadre Zenlum – Sahel Express,JUR|COM,3,Confidentiel,Contrat client
+JUR-026,Contrat-cadre Zenlum – Port Méridien,JUR|COM,2,Interne,Contrat client
+JUR-027,Contrat-cadre Zenlum – Ciments du Rif,JUR|COM,2,Interne,Contrat client
+JUR-028,Contrat-cadre Zenlum – Mutuelle Atlantide,JUR|COM,3,Confidentiel,Contrat client
+JUR-029,Contrat-cadre Zenlum – Groupe Tensift,JUR|COM,3,Confidentiel,Contrat client
+JUR-030,Contrat-cadre Zenlum – Medlog Santé,JUR|COM,3,Confidentiel,Contrat client
+JUR-031,Contrat-cadre Zenlum – Oasis Retail,JUR|COM,3,Confidentiel,Contrat client
+JUR-032,Contrat-cadre Zenlum – Hôtels Azur Mogador,JUR|COM,2,Interne,Contrat client
+JUR-033,Contentieux Zenlum contre Hôtels Azur Mogador,JUR,3,Confidentiel,Note contentieuse
+JUR-034,Contentieux Zenlum contre Sahel Express,JUR,3,Confidentiel,Note contentieuse
+JUR-035,Contentieux Zenlum contre Kestrel Logistique,JUR,3,Confidentiel,Note contentieuse
+JUR-036,Contentieux Zenlum contre Port Méridien,JUR,3,Confidentiel,Note contentieuse
+JUR-037,Contentieux Zenlum contre Opticom,JUR,3,Confidentiel,Note contentieuse
+JUR-038,Contentieux Zenlum contre Lumicell,JUR,3,Confidentiel,Note contentieuse
+JUR-039,Contentieux Zenlum contre Silica Parts,JUR,3,Confidentiel,Note contentieuse
+JUR-040,Contentieux Zenlum contre Mutuelle Atlantide,JUR,3,Confidentiel,Note contentieuse
+JUR-041,Contentieux Zenlum contre Banque Alizé,JUR,3,Confidentiel,Note contentieuse
+JUR-042,Contentieux Zenlum contre Clinique Argana,JUR,3,Confidentiel,Note contentieuse
+JUR-043,Dépôt de brevet – innovation du projet Quartz,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-044,Dépôt de brevet – innovation du projet Atlas,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-045,Dépôt de brevet – innovation du projet Faro,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-046,Dépôt de brevet – innovation du projet Ulysse,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-047,Dépôt de brevet – innovation du projet Cobalt,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-048,Dépôt de brevet – innovation du projet Zéphyr,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-049,Dépôt de brevet – innovation du projet Tamaris,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-050,Dépôt de brevet – innovation du projet Lumen,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-051,Dépôt de brevet – innovation du projet Boréal,JUR|RD,3,Confidentiel,Dépôt de brevet
+JUR-052,Dépôt de brevet – innovation du projet Iris,JUR|RD,3,Confidentiel,Dépôt de brevet
+RD-004,Présentation du projet Boréal,RD,1,Public,Fiche projet
+RD-005,Présentation du projet Quartz,RD,1,Public,Fiche projet
+RD-006,Présentation du projet Tamaris,RD,1,Public,Fiche projet
+RD-007,Présentation du projet Nacre,RD,1,Public,Fiche projet
+RD-008,Présentation du projet Rivage,RD,1,Public,Fiche projet
+RD-009,Présentation du projet Pléiade,RD,1,Public,Fiche projet
+RD-010,Présentation du projet Faro,RD,1,Public,Fiche projet
+RD-011,Présentation du projet Orion,RD,1,Public,Fiche projet
+RD-012,Présentation du projet Ulysse,RD,1,Public,Fiche projet
+RD-013,Présentation du projet Éole,RD,1,Public,Fiche projet
+RD-014,Présentation du projet Cobalt,RD,1,Public,Fiche projet
+RD-015,Présentation du projet Saphir,RD,1,Public,Fiche projet
+RD-016,Présentation du projet Kora,RD,1,Public,Fiche projet
+RD-017,Présentation du projet Mistral,RD,1,Public,Fiche projet
+RD-018,Note de veille technologique – l'hydrogène vert,RD,1,Public,Note de veille
+RD-019,Note de veille technologique – les panneaux photovoltaïques bifaciaux,RD,1,Public,Note de veille
+RD-020,Note de veille technologique – les jumeaux numériques de bâtiments,RD,1,Public,Note de veille
+RD-021,Note de veille technologique – les protocoles Matter,RD,2,Interne,Note de veille
+RD-022,Note de veille technologique – les LED à très haut rendement,RD,1,Public,Note de veille
+RD-023,Note de veille technologique – l'IA embarquée sur microcontrôleur,RD,2,Interne,Note de veille
+RD-024,Note de veille technologique – les capteurs LoRaWAN,RD,1,Public,Note de veille
+RD-025,Note de veille technologique – les batteries sodium-ion,RD,2,Interne,Note de veille
+RD-026,Rapport d'avancement technique – projet Faro,RD,2,Interne,Rapport d'avancement
+RD-027,Rapport d'avancement technique – projet Tamaris,RD,2,Interne,Rapport d'avancement
+RD-028,Rapport d'avancement technique – projet Nacre,RD,2,Interne,Rapport d'avancement
+RD-029,Rapport d'avancement technique – projet Vega,RD,2,Interne,Rapport d'avancement
+RD-030,Rapport d'avancement technique – projet Atlas,RD,2,Interne,Rapport d'avancement
+RD-031,Rapport d'avancement technique – projet Boréal,RD,2,Interne,Rapport d'avancement
+RD-032,Rapport d'avancement technique – projet Quartz,RD,2,Interne,Rapport d'avancement
+RD-033,Rapport d'avancement technique – projet Saphir,RD,2,Interne,Rapport d'avancement
+RD-034,Rapport d'avancement technique – projet Iris,RD,2,Interne,Rapport d'avancement
+RD-035,Rapport d'avancement technique – projet Orion,RD,2,Interne,Rapport d'avancement
+RD-036,Rapport d'avancement technique – projet Pléiade,RD,2,Interne,Rapport d'avancement
+RD-037,Rapport d'avancement technique – projet Rivage,RD,2,Interne,Rapport d'avancement
+RD-038,Partenariat de recherche avec Institut Polytechnique Anfa – projet Boréal,RD,2,Interne,Convention de recherche
+RD-039,Partenariat de recherche avec École d'ingénieurs de Volubilis – projet Saphir,RD,2,Interne,Convention de recherche
+RD-040,Partenariat de recherche avec Université Al Mizan – projet Saphir,RD,2,Interne,Convention de recherche
+RD-041,Partenariat de recherche avec Institut Polytechnique Anfa – projet Ulysse,RD,2,Interne,Convention de recherche
+RD-042,Partenariat de recherche avec École d'ingénieurs de Volubilis – projet Boréal,RD,2,Interne,Convention de recherche
+RD-043,Partenariat de recherche avec Institut Polytechnique Anfa – projet Tamaris,RD,2,Interne,Convention de recherche
+RD-044,Résultats expérimentaux confidentiels – projet Lumen,RD,3,Confidentiel,Résultats expérimentaux
+RD-045,Résultats expérimentaux confidentiels – projet Quartz,RD,3,Confidentiel,Résultats expérimentaux
+RD-046,Résultats expérimentaux confidentiels – projet Kora,RD,3,Confidentiel,Résultats expérimentaux
+RD-047,Résultats expérimentaux confidentiels – projet Éole,RD,3,Confidentiel,Résultats expérimentaux
+RD-048,Résultats expérimentaux confidentiels – projet Orion,RD,3,Confidentiel,Résultats expérimentaux
+RD-049,Résultats expérimentaux confidentiels – projet Ulysse,RD,3,Confidentiel,Résultats expérimentaux
+RD-050,Résultats expérimentaux confidentiels – projet Boréal,RD,3,Confidentiel,Résultats expérimentaux
+RD-051,Résultats expérimentaux confidentiels – projet Vega,RD,3,Confidentiel,Résultats expérimentaux
+RD-052,Budget R&D 2026 – projet Rivage,RD|FIN,3,Confidentiel,Budget de projet
+RD-053,Budget R&D 2026 – projet Iris,RD|FIN,3,Confidentiel,Budget de projet
+RD-054,Budget R&D 2027 – projet Mistral,RD|FIN,3,Confidentiel,Budget de projet
+RD-055,Budget R&D 2027 – projet Pléiade,RD|FIN,3,Confidentiel,Budget de projet
+RD-056,Budget R&D 2026 – projet Tamaris,RD|FIN,3,Confidentiel,Budget de projet
+RD-057,Budget R&D 2027 – projet Ulysse,RD|FIN,3,Confidentiel,Budget de projet
+RD-058,Budget R&D 2026 – projet Quartz,RD|FIN,3,Confidentiel,Budget de projet
+RD-059,Budget R&D 2027 – projet Boréal,RD|FIN,3,Confidentiel,Budget de projet
+RD-060,Budget R&D 2027 – projet Kora,RD|FIN,3,Confidentiel,Budget de projet
+IT-001,Guide utilisateur – authentification multifacteur,IT,1,Public,Guide utilisateur
+IT-002,Guide utilisateur – mots de passe,IT,1,Public,Guide utilisateur
+IT-003,Guide utilisateur – messagerie,IT,1,Public,Guide utilisateur
+IT-004,Guide utilisateur – impression sécurisée,IT,1,Public,Guide utilisateur
+IT-005,Guide utilisateur – VPN,IT,1,Public,Guide utilisateur
+IT-006,Guide utilisateur – postes nomades,IT,1,Public,Guide utilisateur
+IT-007,Guide utilisateur – clés USB,IT,1,Public,Guide utilisateur
+IT-008,Guide utilisateur – visioconférence,IT,1,Public,Guide utilisateur
+IT-009,Procédure de sauvegarde – le dépôt de code,IT,2,Interne,Procédure d'exploitation
+IT-010,Procédure de sauvegarde – l'outil de paie,IT,2,Interne,Procédure d'exploitation
+IT-011,Procédure de sauvegarde – la plateforme IoT,IT,2,Interne,Procédure d'exploitation
+IT-012,Procédure de sauvegarde – le serveur de fichiers,IT,2,Interne,Procédure d'exploitation
+IT-013,Procédure de sauvegarde – l'intranet,IT,2,Interne,Procédure d'exploitation
+IT-014,Procédure de sauvegarde – l'ERP,IT,2,Interne,Procédure d'exploitation
+IT-015,Procédure de sauvegarde – la messagerie,IT,2,Interne,Procédure d'exploitation
+IT-016,Procédure de sauvegarde – la base clients,IT,2,Interne,Procédure d'exploitation
+IT-017,Dossier d'architecture technique – le dépôt de code,IT,3,Confidentiel,Dossier d'architecture
+IT-018,Dossier d'architecture technique – l'intranet,IT,3,Confidentiel,Dossier d'architecture
+IT-019,Dossier d'architecture technique – l'outil de paie,IT,3,Confidentiel,Dossier d'architecture
+IT-020,Dossier d'architecture technique – le site e-commerce,IT,2,Interne,Dossier d'architecture
+IT-021,Dossier d'architecture technique – la messagerie,IT,2,Interne,Dossier d'architecture
+IT-022,Dossier d'architecture technique – l'ERP,IT,3,Confidentiel,Dossier d'architecture
+IT-023,Dossier d'architecture technique – la plateforme IoT,IT,3,Confidentiel,Dossier d'architecture
+IT-024,Dossier d'architecture technique – la base clients,IT,2,Interne,Dossier d'architecture
+IT-025,Contrat de services informatiques – Opticom,IT|FIN,2,Interne,Contrat fournisseur
+IT-026,Contrat de services informatiques – Logiref,IT|FIN,2,Interne,Contrat fournisseur
+IT-027,Contrat de services informatiques – Calypso Hosting,IT|FIN,2,Interne,Contrat fournisseur
+IT-028,Contrat de services informatiques – Ferrotec,IT|FIN,2,Interne,Contrat fournisseur
+IT-029,Contrat de services informatiques – Lumicell,IT|FIN,2,Interne,Contrat fournisseur
+IT-030,Contrat de services informatiques – Securis,IT|FIN,2,Interne,Contrat fournisseur
+IT-031,Contrat de services informatiques – Bureautik,IT|FIN,2,Interne,Contrat fournisseur
+IT-032,Contrat de services informatiques – Sigma Câblage,IT|FIN,2,Interne,Contrat fournisseur
+IT-033,Contrat de services informatiques – Prism Cloud,IT|FIN,2,Interne,Contrat fournisseur
+IT-034,Contrat de services informatiques – Datavolt,IT|FIN,2,Interne,Contrat fournisseur
+IT-035,Rapport d'incident de sécurité du 18 mars 2026 – Marrakech,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-036,Rapport d'incident de sécurité du 21 novembre 2026 – Fès,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-037,Rapport d'incident de sécurité du 1 décembre 2025 – Fès,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-038,Rapport d'incident de sécurité du 12 juin 2025 – Tanger,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-039,Rapport d'incident de sécurité du 19 février 2026 – Agadir,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-040,Rapport d'incident de sécurité du 10 février 2025 – Agadir,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-041,Rapport d'incident de sécurité du 6 août 2025 – Marrakech,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-042,Rapport d'incident de sécurité du 28 juin 2025 – Rabat,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-043,Rapport d'incident de sécurité du 23 août 2026 – Agadir,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-044,Rapport d'incident de sécurité du 8 septembre 2026 – Agadir,IT,3,Confidentiel,Rapport d'incident de sécurité
+IT-045,Plan de continuité d'activité – l'outil de paie,IT,3,Confidentiel,Plan de continuité
+IT-046,Plan de continuité d'activité – la base clients,IT,3,Confidentiel,Plan de continuité
+IT-047,Plan de continuité d'activité – la messagerie,IT,3,Confidentiel,Plan de continuité
+IT-048,Plan de continuité d'activité – la plateforme IoT,IT,3,Confidentiel,Plan de continuité
+IT-049,Plan de continuité d'activité – la téléphonie,IT,3,Confidentiel,Plan de continuité
+IT-050,Plan de continuité d'activité – le site e-commerce,IT,3,Confidentiel,Plan de continuité
+IT-051,Plan de continuité d'activité – l'ERP,IT,3,Confidentiel,Plan de continuité
+COM-001,Fiche produit – gamme Atlas,COM,1,Public,Fiche produit
+COM-002,Fiche produit – gamme Lumen,COM,1,Public,Fiche produit
+COM-003,Fiche produit – gamme Pléiade,COM,1,Public,Fiche produit
+COM-004,Fiche produit – gamme Saphir,COM,1,Public,Fiche produit
+COM-005,Fiche produit – gamme Nacre,COM,1,Public,Fiche produit
+COM-006,Fiche produit – gamme Cobalt,COM,1,Public,Fiche produit
+COM-007,Fiche produit – gamme Faro,COM,1,Public,Fiche produit
+COM-008,Fiche produit – gamme Orion,COM,1,Public,Fiche produit
+COM-009,Fiche produit – gamme Vega,COM,1,Public,Fiche produit
+COM-010,Fiche produit – gamme Ulysse,COM,1,Public,Fiche produit
+COM-011,Fiche produit – gamme Boréal,COM,1,Public,Fiche produit
+COM-012,Fiche produit – gamme Tamaris,COM,1,Public,Fiche produit
+COM-013,Fiche produit – gamme Iris,COM,1,Public,Fiche produit
+COM-014,Fiche produit – gamme Quartz,COM,1,Public,Fiche produit
+COM-015,"Compte rendu de visite client – Groupe Tensift, 17 avril 2026",COM,2,Interne,Compte rendu de visite
+COM-016,"Compte rendu de visite client – Banque Alizé, 4 août 2026",COM,2,Interne,Compte rendu de visite
+COM-017,"Compte rendu de visite client – Oasis Retail, 16 juin 2026",COM,2,Interne,Compte rendu de visite
+COM-018,"Compte rendu de visite client – Hôtels Azur Mogador, 26 juillet 2026",COM,2,Interne,Compte rendu de visite
+COM-019,"Compte rendu de visite client – Laboratoires Ifrane, 15 septembre 2026",COM,2,Interne,Compte rendu de visite
+COM-020,"Compte rendu de visite client – Medlog Santé, 19 novembre 2026",COM,2,Interne,Compte rendu de visite
+COM-021,"Compte rendu de visite client – Textiles Ouarzazate, 5 mars 2026",COM,2,Interne,Compte rendu de visite
+COM-022,"Compte rendu de visite client – Clinique Argana, 4 septembre 2026",COM,2,Interne,Compte rendu de visite
+COM-023,"Compte rendu de visite client – Mutuelle Atlantide, 28 mai 2026",COM,2,Interne,Compte rendu de visite
+COM-024,"Compte rendu de visite client – Nordwind Energy, 10 octobre 2026",COM,2,Interne,Compte rendu de visite
+COM-025,Proposition commerciale – Nordwind Energy,COM,2,Interne,Proposition commerciale
+COM-026,Proposition commerciale – Port Méridien,COM,2,Interne,Proposition commerciale
+COM-027,Proposition commerciale – Aéro Sebou,COM,2,Interne,Proposition commerciale
+COM-028,Proposition commerciale – Groupe Tensift,COM,2,Interne,Proposition commerciale
+COM-029,Proposition commerciale – Clinique Argana,COM,2,Interne,Proposition commerciale
+COM-030,Proposition commerciale – Ciments du Rif,COM,2,Interne,Proposition commerciale
+COM-031,Proposition commerciale – Mutuelle Atlantide,COM,2,Interne,Proposition commerciale
+COM-032,Proposition commerciale – Sahel Express,COM,2,Interne,Proposition commerciale
+COM-033,Proposition commerciale – Textiles Ouarzazate,COM,2,Interne,Proposition commerciale
+COM-034,Proposition commerciale – Kestrel Logistique,COM,2,Interne,Proposition commerciale
+COM-035,Plan marketing 2026 – lancement Cobalt,COM,2,Interne,Plan marketing
+COM-036,Plan marketing 2026 – lancement Rivage,COM,2,Interne,Plan marketing
+COM-037,Plan marketing 2026 – lancement Orion,COM,2,Interne,Plan marketing
+COM-038,Plan marketing 2027 – lancement Mistral,COM,2,Interne,Plan marketing
+COM-039,Plan marketing 2026 – lancement Quartz,COM,2,Interne,Plan marketing
+COM-040,Plan marketing 2027 – lancement Ulysse,COM,2,Interne,Plan marketing
+COM-041,Plan marketing 2026 – lancement Zéphyr,COM,2,Interne,Plan marketing
+COM-042,Plan marketing 2026 – lancement Éole,COM,2,Interne,Plan marketing
+COM-043,Plan marketing 2026 – lancement Granit,COM,2,Interne,Plan marketing
+COM-044,Prévisions de ventes 2026 – région de Agadir,COM,3,Confidentiel,Prévisions de ventes
+COM-045,Prévisions de ventes 2026 – région de Casablanca,COM,3,Confidentiel,Prévisions de ventes
+COM-046,Prévisions de ventes 2026 – région de Tanger,COM,3,Confidentiel,Prévisions de ventes
+COM-047,Prévisions de ventes 2027 – région de Agadir,COM,3,Confidentiel,Prévisions de ventes
+COM-048,Prévisions de ventes 2026 – région de Rabat,COM,3,Confidentiel,Prévisions de ventes
+COM-049,Prévisions de ventes 2027 – région de Tanger,COM,3,Confidentiel,Prévisions de ventes
+COM-050,Prévisions de ventes 2026 – région de Fès,COM,3,Confidentiel,Prévisions de ventes
+COM-051,Grille tarifaire négociée – Coopérative Agro Souss,COM,3,Confidentiel,Grille tarifaire négociée
+COM-052,Grille tarifaire négociée – Kestrel Logistique,COM,3,Confidentiel,Grille tarifaire négociée
+COM-053,Grille tarifaire négociée – Clinique Argana,COM,3,Confidentiel,Grille tarifaire négociée
+COM-054,Grille tarifaire négociée – Aéro Sebou,COM,3,Confidentiel,Grille tarifaire négociée
+COM-055,Grille tarifaire négociée – Medlog Santé,COM,3,Confidentiel,Grille tarifaire négociée
+COM-056,Grille tarifaire négociée – Sahel Express,COM,3,Confidentiel,Grille tarifaire négociée
