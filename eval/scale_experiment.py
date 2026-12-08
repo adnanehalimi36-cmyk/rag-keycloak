@@ -73,6 +73,7 @@ def main():
     ap.add_argument("--distractors", default="10000,40000")
     ap.add_argument("--questions-per-persona", type=int, default=40)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--modes", default="hnsw,exact", help="hnsw | exact | hnsw_efN (ef de recherche = N)")
     args = ap.parse_args()
     s = Settings()
     rng = random.Random(args.seed)
@@ -112,8 +113,13 @@ def main():
             time.sleep(1)
         info = store.client.get_collection(coll)
 
-        for mode in ("hnsw", "exact"):
-            store.search_params = models.SearchParams(exact=True) if mode == "exact" else None
+        for mode in args.modes.split(","):
+            if mode == "exact":
+                store.search_params = models.SearchParams(exact=True)
+            elif mode.startswith("hnsw_ef"):
+                store.search_params = models.SearchParams(hnsw_ef=int(mode[7:]))
+            else:
+                store.search_params = None             # ef par défaut de la collection
             for q in sample[:20]:  # échauffement
                 retrieve(store, qvec[q["qid"]], identities[q["persona"]], "prefilter")
             for st in STRATEGIES:
@@ -154,7 +160,7 @@ def main():
     run = {"date_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "git": g,
            "experiment": "montée en charge, HNSW forcé vs recherche exacte",
            "params": {"distractors": args.distractors, "questions_per_persona": args.questions_per_persona,
-                      "seed": args.seed, "k": s.top_k, "fetch_k": s.postfilter_fetch_k,
+                      "seed": args.seed, "modes": args.modes, "k": s.top_k, "fetch_k": s.postfilter_fetch_k,
                       "max_fetch_k": s.postfilter_max_fetch_k, "hnsw": {"m": 16, "ef_construct": 100}},
            "embedder": embedder.describe(), "questions": len(sample),
            "duration_s": round(time.time() - started, 1)}

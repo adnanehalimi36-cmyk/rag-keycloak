@@ -1,0 +1,28 @@
+{
+  "date_utc": "2026-12-08T01:09:15+00:00",
+  "git": {
+    "commit": "a278c81815e24b9b21e5445c2490e8e58d57b6e2",
+    "short": "a278c81",
+    "dirty": false
+  },
+  "experiment": "montée en charge, HNSW forcé vs recherche exacte",
+  "params": {
+    "distractors": "10000,40000",
+    "questions_per_persona": 40,
+    "seed": 42,
+    "k": 5,
+    "fetch_k": 20,
+    "max_fetch_k": 160,
+    "hnsw": {
+      "m": 16,
+      "ef_construct": 100
+    }
+  },
+  "embedder": {
+    "backend": "hashing",
+    "model": "hashing-1024",
+    "dim": 1024
+  },
+  "questions": 440,
+  "duration_s": 287.0
+}
