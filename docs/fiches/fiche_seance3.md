@@ -1,10 +1,10 @@
 # Fiche d'avancement — séance 3
 
-*Fiche rédigée a posteriori à partir du travail livré : à relire et adapter par l'équipe.*
+*Fiche rédigée a posteriori à partir du travail livré : à relire et adapter.*
 
 | | |
 |---|---|
-| **Équipe / sujet** | [Membre 1], [Membre 2] · I1 — RAG à droits d'accès avec Keycloak |
+| **Étudiante / sujet** | Adnane Halimi · I1 — RAG à droits d'accès avec Keycloak |
 | **Séance n°** | 3 (squelette de bout en bout, 30 nov.–5 déc. 2026) |
 | **Fait cette semaine** | Realm `zenlum` généré depuis `personas.py` (11 comptes, secrets par variables `${…}`). Attribut `clearance` déclaré dans le profil utilisateur, modifiable par l'administrateur seulement. Validation des jetons (RS256 via JWKS, iss, aud, exp, typ). Ingestion Qdrant (353 fragments, index `departments`, `level`, `doc_id`). Stratégie A. Interface avec connexion OIDC (code + PKCE). |
 | **Non fait, et pourquoi** | Stratégie B, garde-fou et journal : planifiés pour le MVP (séance 4). |

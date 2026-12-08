@@ -4,7 +4,7 @@ Ce dossier suit la fiche de la Pr. Lalla Amina Charaf, « Jalon 1 et jalon 2 · 
 
 | Jalon | Date | Durée | Fiche |
 |---|---|---|---|
-| **Jalon 1 · cadrage et protocole** | jeudi 3 décembre 2026 | 5 min, les deux membres parlent | [`jalon1/JALON1.md`](jalon1/JALON1.md) |
+| **Jalon 1 · cadrage et protocole** | jeudi 3 décembre 2026 | 5 min | [`jalon1/JALON1.md`](jalon1/JALON1.md) |
 | **Jalon 2 · MVP en direct** | jeudi 10 décembre 2026 | démo de 6 à 7 min | [`jalon2/JALON2.md`](jalon2/JALON2.md) |
 
 ## Barème du jalon 1 (20 pts)
@@ -31,8 +31,9 @@ MVP en direct · corpus fictif · OIDC · filtrage actif · zéro fuite · journ
 - [`eval/questions.csv`](../eval/questions.csv) : les 1 320 questions de test, avec réponses attendues
 - [`GUIDE_TEST.md`](../GUIDE_TEST.md) : lancer et tester l'application
 
-## Il reste à faire par l'équipe
+Projet individuel, réalisé par **Adnane Halimi**.
 
-- [ ] Mettre vos noms à la place de « Membre 1 / Membre 2 » dans `docs/note_de_cadrage.md` et `SPRINT.md`
-- [ ] Faire des commits depuis **vos deux comptes** (voir [Dépôt Git](jalon1/JALON1.md#dépôt-git--2-pts))
-- [ ] Deux répétitions chronométrées par jalon
+## Il te reste à faire
+
+- [ ] Mettre le projet sur GitHub et faire des commits **depuis ton compte** (voir [`CONTRIBUER.md`](../CONTRIBUER.md))
+- [ ] Deux répétitions chronométrées par jalon, à voix haute

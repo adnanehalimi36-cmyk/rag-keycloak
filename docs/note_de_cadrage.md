@@ -1,6 +1,6 @@
 # Note de cadrage — I1 · RAG à droits d'accès avec Keycloak
 
-**Équipe :** _Membre 1 (NOM Prénom)_ · _Membre 2 (NOM Prénom)_ — **Encadrement :** Pr. Lalla Amina Charaf — **Version :** jalon 1 (validée le …)
+**Réalisé par :** Adnane Halimi (projet individuel) — **Encadrement :** Pr. Lalla Amina Charaf — **Version :** jalon 1 (validée le …)
 
 ## 1. Problème et objectif
 
@@ -62,10 +62,14 @@ L'identité n'est jamais fournie par le navigateur : elle provient du jeton vali
 
 **Baseline à battre :** le même RAG sans aucun filtre. **Modèles :** `bge-m3` pour les embeddings et `qwen2.5:3b` comme LLM, servis par Ollama 0.13.5 avec température 0 et graine 42 ; leur empreinte est enregistrée à chaque run. **Traçabilité (N5) :** chaque run écrit `eval/results/<date>_<commit>/run.json` (date, commit, modèles, paramètres) et ajoute une ligne à `index.csv`.
 
-## 5. Rôles dans l'équipe
+## 5. Organisation du travail
 
-| Membre 1 — _identité et sécurité_ | Membre 2 — _RAG et évaluation_ |
+Projet réalisé **seule** par Adnane Halimi, qui couvre les deux volets :
+
+| Volet identité et sécurité | Volet RAG et évaluation |
 |---|---|
 | Realm Keycloak, validation des jetons, `policy.py`, garde-fou, journal, interface web, tests d'attaque | Corpus et matrice de droits, ingestion Qdrant, stratégies A/B, questions de test, banc d'évaluation, rapport des mesures |
+
+Ordre suivi : corpus et règle de droits d'abord (séances 2–3), puis Keycloak et stratégies (MVP, séance 4), enfin évaluation complète et rapport (séances 5–7).
 
 **Risques :** le filtrage pendant la recherche pourrait dégrader le rappel. C'est mesuré, y compris avec un index HNSW forcé, et c'est un résultat, pas un échec. Le corpus pourrait être trop artificiel : 39 modèles de documents, des sujets partagés entre départements (projets, clients) et 48 documents partagés y répondent.

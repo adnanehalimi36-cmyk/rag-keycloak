@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Équipe / sujet** | [Membre 1], [Membre 2] · I1 — RAG à droits d'accès avec Keycloak |
+| **Étudiante / sujet** | Adnane Halimi · I1 — RAG à droits d'accès avec Keycloak |
 | **Séance n°** | 7 (répétition générale chronométrée, 28 déc. 2026–2 janv. 2027) |
 | **Fait cette semaine** | _À compléter._ Prévu : répétition chronométrée de la soutenance (15 min + 10 min de questions), vérification de la démo et du plan B. |
 | **Non fait, et pourquoi** | _À compléter._ |

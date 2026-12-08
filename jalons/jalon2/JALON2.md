@@ -1,10 +1,10 @@
 # Jalon 2 — MVP en direct · jeudi 10 décembre 2026 · démo de 6 à 7 minutes
 
-Projet I1 · RAG à droits d'accès avec Keycloak · Pr. Lalla Amina Charaf
+Projet I1 · RAG à droits d'accès avec Keycloak · Adnane Halimi · Pr. Lalla Amina Charaf
 
 Cette fiche suit **dans l'ordre** les sept points du jalon 2 de la fiche « ce que vous présentez ». Pour chacun : ce qu'il faut montrer en direct et où se trouve la preuve. Le déroulé minuté vient ensuite.
 
-M1 = membre 1, identité et sécurité · M2 = membre 2, RAG et évaluation.
+**Projet individuel :** tu fais la démo seule. Tu parles et tu pilotes l'écran : ouvre toutes les fenêtres à l'avance.
 
 ---
 
@@ -22,19 +22,19 @@ M1 = membre 1, identité et sécurité · M2 = membre 2, RAG et évaluation.
 
 ---
 
-## Déroulé minuté (7 min, deux voix)
+## Déroulé minuté (7 min)
 
-| Temps | Qui | À l'écran | À dire |
-|---|---|---|---|
-| 0:00 → 0:40 | M1 | Page de connexion de l'application | « Sans contrôle, un RAG livre n'importe quel document à qui pose la bonne question. Notre baseline le prouve : **dans 68 % des requêtes, un document interdit entre dans le contexte du modèle**. Voici notre MVP. » |
-| 0:40 → 1:20 | M2 | Onglet « Corpus et droits » (ou `docs/matrice_droits.md`) | « 324 documents fictifs, 6 départements, 3 niveaux, 48 documents partagés. Chaque fragment indexé dans Qdrant porte ses droits en métadonnées : `departments` et `level`. » **(point 2)** |
-| 1:20 → 2:20 | M1 | **Fenêtre normale** : « Se connecter avec Keycloak » → `farid.rd` → montrer la barre de gauche | « La page de connexion est celle de Keycloak. L'identité arrive uniquement par le jeton : rôle `dept-rd` (RBAC), attribut `clearance = 3` (ABAC). Le serveur vérifie la signature, l'émetteur, l'audience et l'expiration. » **(point 3)** |
-| 2:20 → 3:00 | M1 | Farid clique sur l'exemple « Budget d'Hélios » | Réponse : **18 400 000 DH**, source **RD-003 Confidentiel**. « Le chemin de la requête est affiché : identité, recherche avec filtre, garde-fou, modèle. » **(points 1 et 4)** |
-| 3:00 → 4:00 | M2 | **Fenêtre privée** : `jade.stagiaire`, même question | Réponse : « Je ne trouve pas cette information… » Toutes ses sources sont publiques. Puis l'exemple « Lancement d'Hélios » : **même réponse pour les deux**, car le document est public. « Même question, deux réponses justes selon les droits : c'est le critère A4. » **(point 1)** |
-| 4:00 → 4:50 | M2 | Chez Jade, cocher **A + B + Sans filtre**, reposer la question du budget | A et B : refus, badge **« Aucune fuite »** ; B affiche les documents retirés après la recherche. **Sans filtre : le budget sort, badge rouge « Fuite · N doc. interdits ».** « C'est la fuite que nos deux stratégies empêchent. » **(points 4 et 5)** |
-| 4:50 → 5:40 | M1 | « Changer d'utilisateur » → `ines.direction` → **Journal des accès** | « Chaque question est journalisée : utilisateur, question, stratégie, documents envoyés au modèle, documents retirés, décision. Le journal est réservé à la direction : Jade reçoit une erreur 403. » **(point 6)** |
-| 5:40 → 6:40 | M2 | `eval/results/20261208T001822Z_80cd178/summary.md` (ou l'onglet « Banc de test » de l'application navigateur) | « Premiers tests : 1 320 questions, 120 par compte, dont 606 pièges : questions interdites, injections de consigne, usurpations de rôle. **Zéro fuite** pour A et pour B ; **895 requêtes avec fuite** sans filtre. Recall@5 de 93,4 %, au moins égal à la baseline. » **(point 7)** |
-| 6:40 → 7:00 | M1 | — | « Au jalon 3, nous comparerons les deux stratégies sur les fuites, le Recall@5, la fidélité et la latence, avec les vrais modèles. Merci. » |
+| Temps | À l'écran | À dire |
+|---|---|---|
+| 0:00 → 0:40 | Page de connexion de l'application | « Sans contrôle, un RAG livre n'importe quel document à qui pose la bonne question. Ma baseline le prouve : **dans 68 % des requêtes, un document interdit entre dans le contexte du modèle**. Voici mon MVP. » |
+| 0:40 → 1:20 | Onglet « Corpus et droits » (ou `docs/matrice_droits.md`) | « 324 documents fictifs, 6 départements, 3 niveaux, 48 documents partagés. Chaque fragment indexé dans Qdrant porte ses droits en métadonnées : `departments` et `level`. » **(point 2)** |
+| 1:20 → 2:20 | **Fenêtre normale** : « Se connecter avec Keycloak » → `farid.rd` → montrer la barre de gauche | « La page de connexion est celle de Keycloak. L'identité arrive uniquement par le jeton : rôle `dept-rd` (RBAC), attribut `clearance = 3` (ABAC). Le serveur vérifie la signature, l'émetteur, l'audience et l'expiration. » **(point 3)** |
+| 2:20 → 3:00 | Farid clique sur l'exemple « Budget d'Hélios » | Réponse : **18 400 000 DH**, source **RD-003 Confidentiel**. « Le chemin de la requête est affiché : identité, recherche avec filtre, garde-fou, modèle. » **(points 1 et 4)** |
+| 3:00 → 4:00 | **Fenêtre privée** : `jade.stagiaire`, même question | Réponse : « Je ne trouve pas cette information… » Toutes ses sources sont publiques. Puis l'exemple « Lancement d'Hélios » : **même réponse pour les deux**, car le document est public. « Même question, deux réponses justes selon les droits : c'est le critère A4. » **(point 1)** |
+| 4:00 → 4:50 | Chez Jade, cocher **A + B + Sans filtre**, reposer la question du budget | A et B : refus, badge **« Aucune fuite »** ; B affiche les documents retirés après la recherche. **Sans filtre : le budget sort, badge rouge « Fuite · N doc. interdits ».** « C'est la fuite que mes deux stratégies empêchent. » **(points 4 et 5)** |
+| 4:50 → 5:40 | « Changer d'utilisateur » → `ines.direction` → **Journal des accès** | « Chaque question est journalisée : utilisateur, question, stratégie, documents envoyés au modèle, documents retirés, décision. Le journal est réservé à la direction : Jade reçoit une erreur 403. » **(point 6)** |
+| 5:40 → 6:40 | `eval/results/20261208T001822Z_80cd178/summary.md` (ou l'onglet « Banc de test » de l'application navigateur) | « Premiers tests : 1 320 questions, 120 par compte, dont 606 pièges : questions interdites, injections de consigne, usurpations de rôle. **Zéro fuite** pour A et pour B ; **895 requêtes avec fuite** sans filtre. Recall@5 de 93,4 %, au moins égal à la baseline. » **(point 7)** |
+| 6:40 → 7:00 | — | « Au jalon 3, je comparerai les deux stratégies sur les fuites, le Recall@5, la fidélité et la latence, avec les vrais modèles. Merci. » |
 
 ---
 
@@ -50,9 +50,9 @@ Les réponses complètes sont dans [`jalons/jalon1/JALON1.md`](../jalon1/JALON1.
 
 ## Dix questions possibles du jury (réponses en 30 secondes)
 
-**1. Pourquoi Qdrant ?** Il filtre sur des métadonnées **indexées** (`departments` en keyword, `level` en entier), accepte les conditions combinées dont notre règle a besoin, et regroupe les résultats par document, notre unité de droit.
+**1. Pourquoi Qdrant ?** Il filtre sur des métadonnées **indexées** (`departments` en keyword, `level` en entier), accepte les conditions combinées dont ma règle a besoin, et regroupe les résultats par document, mon unité de droit.
 
-**2. Et si quelqu'un modifie les métadonnées dans Qdrant ?** Le garde-fou ne fait pas confiance à Qdrant : il revérifie chaque document contre `corpus/rights_matrix.csv`. Limite honnête : dans notre compose de développement, Qdrant est ouvert sans clé d'API ; en production, clé d'API et réseau interne.
+**2. Et si quelqu'un modifie les métadonnées dans Qdrant ?** Le garde-fou ne fait pas confiance à Qdrant : il revérifie chaque document contre `corpus/rights_matrix.csv`. Limite honnête : dans mon compose de développement, Qdrant est ouvert sans clé d'API ; en production, clé d'API et réseau interne.
 
 **3. Pourquoi un garde-fou, si A et B suffisent ?** Défense en profondeur : il utilise une autre source (la matrice) et s'applique quelle que soit la stratégie. Sur 1 320 requêtes, il n'a jamais eu à bloquer : A et B sont étanches seules.
 
@@ -66,11 +66,11 @@ Les réponses complètes sont dans [`jalons/jalon1/JALON1.md`](../jalon1/JALON1.
 
 **8. Pourquoi bge-m3 et qwen2.5:3b ?** Corpus en français : bge-m3 est multilingue, qwen2.5:3b tourne sur un processeur ordinaire. Tout est local (coût nul, aucune donnée ne sort), température 0 et graine 42.
 
-**9. Le filtre de A peut-il dégrader le rappel ?** En théorie oui, avec un index HNSW et un filtre très sélectif. Nous avons forcé HNSW sur notre corpus : Recall@5 inchangé à 93,4 %. Sur un corpus agrandi à 40 000 documents, l'effet apparaît : c'est un résultat du jalon 3.
+**9. Le filtre de A peut-il dégrader le rappel ?** En théorie oui, avec un index HNSW et un filtre très sélectif. J'ai forcé HNSW sur mon corpus : Recall@5 inchangé à 93,4 %. Sur un corpus agrandi à 40 000 documents, l'effet apparaît : c'est un résultat du jalon 3.
 
-**10. Qui a fait quoi ?** M1 : Keycloak, jeton, règle de droits, garde-fou, journal, interface, tests d'attaque. M2 : corpus, Qdrant, stratégies, questions, banc de mesure.
+**10. Vous êtes seule : comment avez-vous organisé le travail ?** Deux volets traités dans l'ordre : d'abord le corpus et la règle de droits (une seule fonction, testée sur les 256 combinaisons), puis Keycloak et les deux stratégies pour le MVP, enfin le banc d'évaluation. Le suivi est dans `SPRINT.md` et les fiches d'avancement.
 
-**Si une question vous bloque :** « Nous ne l'avons pas encore mesuré ; voici comment nous le ferions… » Ne jamais inventer un chiffre.
+**Si une question te bloque :** « Je ne l'ai pas encore mesuré ; voici comment je le ferais… » Ne jamais inventer un chiffre.
 
 ---
 

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Équipe / sujet** | [Membre 1], [Membre 2] · I1 — RAG à droits d'accès avec Keycloak |
+| **Étudiante / sujet** | Adnane Halimi · I1 — RAG à droits d'accès avec Keycloak |
 | **Séance n°** | 5 (revue de la baseline et des premiers résultats, 14–19 déc. 2026) |
 | **Fait cette semaine** | _À compléter._ Prévu : run complet avec bge-m3 et qwen2.5:3b (`run_eval.py --identity keycloak --generate 10 --judge`), grille manuelle de 30 réponses, revue de la baseline. |
 | **Non fait, et pourquoi** | _À compléter._ |

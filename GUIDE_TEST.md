@@ -26,7 +26,7 @@ Les ports **8000**, **8080**, **6333** (et **11434** en mode complet) doivent ê
 
 ## 2. Récupérer le projet
 
-Décompresser l'archive `rag-keycloak.zip`, ou faire un `git clone` du dépôt de l'équipe, puis ouvrir un terminal dans le dossier `rag-keycloak`.
+Décompresser l'archive `rag-keycloak.zip`, ou faire un `git clone` du dépôt GitHub, puis ouvrir un terminal dans le dossier `rag-keycloak`.
 
 ## 3. Lancer
 

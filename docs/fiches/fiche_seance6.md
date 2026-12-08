@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Équipe / sujet** | [Membre 1], [Membre 2] · I1 — RAG à droits d'accès avec Keycloak |
+| **Étudiante / sujet** | Adnane Halimi · I1 — RAG à droits d'accès avec Keycloak |
 | **Séance n°** | 6 (jalon 3 : gel fonctionnel, résultats présentés, 21–26 déc. 2026) |
 | **Fait cette semaine** | _À compléter._ Prévu : comparaison des deux stratégies terminée (fuites sur 100 questions par rôle, Recall@5, fidélité, latence p50/p95), tableau comparatif à jour, gel du code. |
 | **Non fait, et pourquoi** | _À compléter._ |
