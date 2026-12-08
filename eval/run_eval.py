@@ -88,7 +88,7 @@ def git_info() -> dict:
             return subprocess.check_output(["git", *args], cwd=ROOT, stderr=subprocess.DEVNULL, text=True).strip()
         except Exception:  # noqa: BLE001
             return None
-    commit = run("rev-parse", "HEAD")
+    commit = run("rev-parse", "HEAD") or os.environ.get("GIT_COMMIT")   # dans Docker : fourni par run.sh
     return {"commit": commit or "inconnu", "short": (commit or "nogit")[:7],
             "dirty": bool(run("status", "--porcelain")) if commit else None}
 

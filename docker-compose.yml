@@ -1,0 +1,84 @@
+# Pile complète : Keycloak + Qdrant + Ollama + ingestion + application.
+# Lancement : ./run.sh   (ou : cp .env.example .env ; éditer ; docker compose up -d --build)
+name: rag-keycloak
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6.1
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      KC_HOSTNAME: http://localhost:8080          # émetteur (iss) des jetons, vu par le navigateur
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"     # l'application l'appelle via http://keycloak:8080
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      # Valeurs injectées dans keycloak/realm-zenlum.json (placeholders ${...})
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD}
+      KC_CLIENT_SECRET: ${KC_CLIENT_SECRET}
+      KC_EVAL_CLIENT_SECRET: ${KC_EVAL_CLIENT_SECRET}
+      APP_PUBLIC_URL: http://localhost:8000
+    volumes:
+      - ./keycloak/realm-zenlum.json:/opt/keycloak/data/import/realm-zenlum.json:ro
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  qdrant:
+    image: qdrant/qdrant:v1.17.1
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: [qdrant_data:/qdrant/storage]
+    ports: ["6333:6333"]
+
+  ollama:
+    image: ollama/ollama:0.13.5
+    volumes: [ollama_data:/root/.ollama]
+    ports: ["11434:11434"]
+    # Avec une carte NVIDIA, décommenter :
+    # deploy: {resources: {reservations: {devices: [{driver: nvidia, count: all, capabilities: [gpu]}]}}}
+
+  ollama-pull:          # télécharge les modèles une seule fois (volume persistant)
+    image: ollama/ollama:0.13.5
+    depends_on: [ollama]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - "until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull ${EMBED_MODEL:-bge-m3} && ollama pull ${LLM_MODEL:-qwen2.5:3b}"
+    restart: "no"
+
+  ingest:               # indexe le corpus dans Qdrant puis s'arrête
+    build: {context: ., dockerfile: app/Dockerfile}
+    command: ["python", "-m", "rag.ingest"]
+    env_file: .env
+    environment: &appenv
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: http://ollama:11434
+      OIDC_ISSUER: http://localhost:8080/realms/zenlum
+      OIDC_INTERNAL_BASE: http://keycloak:8080/realms/zenlum
+      APP_PUBLIC_URL: http://localhost:8000
+      GIT_COMMIT: ${GIT_COMMIT:-inconnu}
+    volumes: ["./logs:/srv/logs"]
+    depends_on:
+      qdrant: {condition: service_started}
+      ollama-pull: {condition: service_completed_successfully}
+    restart: "no"
+
+  app:
+    build: {context: ., dockerfile: app/Dockerfile}
+    command: ["uvicorn", "web.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: .env
+    environment: *appenv
+    volumes: ["./logs:/srv/logs", "./eval/results:/srv/eval/results"]
+    ports: ["8000:8000"]
+    depends_on:
+      keycloak: {condition: service_healthy}
+      ingest: {condition: service_completed_successfully}
+
+volumes:
+  qdrant_data:
+  ollama_data:

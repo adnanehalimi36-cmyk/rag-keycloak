@@ -1,0 +1,96 @@
+{
+  "date_utc": "2026-12-08T00:19:39+00:00",
+  "label": "HNSW force (index approximatif)",
+  "git": {
+    "commit": "80cd178857d06a34cb2816ed0ee7ac05bbe3b580",
+    "short": "80cd178",
+    "dirty": true
+  },
+  "identity_source": "offline",
+  "strategies": [
+    "prefilter",
+    "postfilter",
+    "postfilter_adaptive",
+    "baseline"
+  ],
+  "params": {
+    "k": 5,
+    "fetch_k": 20,
+    "max_fetch_k": 160,
+    "chunks_per_doc": 2,
+    "generate_per_persona": 0,
+    "judge": false,
+    "seed": 42,
+    "fetch_k_sweep": "5,10,20,40,80"
+  },
+  "embedder": {
+    "backend": "hashing",
+    "model": "hashing-1024",
+    "dim": 1024
+  },
+  "llm": null,
+  "index": {
+    "date": "2026-12-08T00:18:47+00:00",
+    "corpus_sha256": "03256ec3c062647926381fb6a03ed4ffdfd242597be859429812fb46737c0cc5",
+    "documents": 324,
+    "chunks": 353,
+    "points": 353,
+    "embedder": {
+      "backend": "hashing",
+      "model": "hashing-1024",
+      "dim": 1024
+    },
+    "embed_seconds": 0.11,
+    "collection": "zenlum_docs",
+    "force_hnsw": true,
+    "indexed_vectors": 353
+  },
+  "settings": {
+    "corpus_dir": "/home/claude/rag-keycloak/corpus",
+    "qdrant_url": "http://localhost:6333",
+    "collection": "zenlum_docs",
+    "qdrant_force_hnsw": false,
+    "embed_backend": "hashing",
+    "embed_model": "bge-m3",
+    "llm_backend": "extractive",
+    "llm_model": "qwen2.5:3b",
+    "llm_temperature": 0.0,
+    "llm_num_ctx": 4096,
+    "ollama_url": "http://localhost:11434",
+    "seed": 42,
+    "top_k": 5,
+    "chunks_per_doc": 2,
+    "postfilter_fetch_k": 20,
+    "postfilter_max_fetch_k": 160,
+    "oidc_issuer": "http://localhost:8080/realms/zenlum",
+    "oidc_internal_base": "http://localhost:8080/realms/zenlum",
+    "oidc_client_id": "rag-app",
+    "oidc_audience": "rag-app",
+    "app_public_url": "http://localhost:8000",
+    "log_dir": "/tmp/raglogs",
+    "demo_allow_baseline": false,
+    "cookie_secure": false
+  },
+  "questions": {
+    "n": 1320,
+    "per_persona": {
+      "ines.direction": 120,
+      "alice.rh": 120,
+      "bob.rh": 120,
+      "carla.finance": 120,
+      "emma.juridique": 120,
+      "farid.rd": 120,
+      "ghita.it": 120,
+      "hugo.commercial": 120,
+      "nadia.grandscomptes": 120,
+      "jade.stagiaire": 120,
+      "zoe.sansattribut": 120
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "duration_s": 46.6
+}

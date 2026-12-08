@@ -66,6 +66,12 @@ def run(settings: Settings | None = None) -> dict:
 
     store.recreate(embedder.dim, force_hnsw=s.qdrant_force_hnsw)
     store.upsert(chunks, vectors)
+    if s.qdrant_force_hnsw:   # mesurer seulement une fois le graphe HNSW construit
+        for _ in range(300):
+            info = store.client.get_collection(s.collection)
+            if info.status.value == "green" and (info.indexed_vectors_count or 0) >= len(chunks):
+                break
+            time.sleep(1)
 
     manifest = {
         "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -73,6 +79,7 @@ def run(settings: Settings | None = None) -> dict:
         "documents": len(docs), "chunks": len(chunks), "points": store.count(),
         "embedder": embedder.describe(), "embed_seconds": round(embed_s, 2),
         "collection": s.collection, "force_hnsw": s.qdrant_force_hnsw,
+        "indexed_vectors": store.client.get_collection(s.collection).indexed_vectors_count,
     }
     s.log_dir.mkdir(parents=True, exist_ok=True)
     (s.log_dir / "ingest_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))

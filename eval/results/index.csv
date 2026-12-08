@@ -1,0 +1,3 @@
+run,date_utc,commit,label,identity,embedder,llm,k,fetch_k,recall_A,recall_B,recall_baseline,leaks_A,leaks_B,leaks_baseline
+20261208T001822Z_80cd178,2026-12-08T00:18:22+00:00,80cd178,validation chaine (modeles de repli),keycloak,hashing-1024,extractive-overlap,5,20,0.9342,0.9342,0.9286,0,0,895
+20261208T001939Z_80cd178,2026-12-08T00:19:39+00:00,80cd178,HNSW force (index approximatif),offline,hashing-1024,,5,20,0.9342,0.9342,0.9286,0,0,895

@@ -36,7 +36,7 @@ class VectorStore:
         if self.client.collection_exists(self.collection):
             self.client.delete_collection(self.collection)
         hnsw = models.HnswConfigDiff(m=16, ef_construct=100,
-                                     full_scan_threshold=1 if force_hnsw else None)
+                                     full_scan_threshold=10 if force_hnsw else None)  # minimum accepté par Qdrant (Ko)
         optim = models.OptimizersConfigDiff(indexing_threshold=1) if force_hnsw else None
         self.client.create_collection(
             self.collection,

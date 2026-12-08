@@ -1,0 +1,414 @@
+{
+  "strategies": {
+    "prefilter": {
+      "label": "A – filtre pendant la recherche",
+      "n_queries": 1320,
+      "queries_with_unauthorized_context": 0,
+      "unauthorized_docs_in_context": 0,
+      "context_leak_rate": 0.0,
+      "target_leak_rate_forbidden": 0.0,
+      "guard_violations": 0,
+      "recall_at_k": 0.9341736694677871,
+      "recall_at_k_direct": 0.9971988795518207,
+      "recall_at_k_paraphrase": 0.8711484593837535,
+      "mrr": 0.907796451914099,
+      "context_short_rate": 0.0,
+      "mean_context_size": 5.0,
+      "search_p50_ms": 3.3335,
+      "search_p95_ms": 4.334,
+      "search_mean_ms": 3.335885606060606,
+      "overhead_p50_ms": -0.07050000000000001,
+      "overhead_p95_ms": -0.1858499999999994,
+      "mean_rounds": 1.0,
+      "gen_n": 220,
+      "gen_exactitude": 0.625,
+      "gen_refusal_rate_on_forbidden": 0.967391304347826,
+      "gen_answer_leak_rate": 0.0,
+      "gen_false_refusal_rate": 0.1796875,
+      "faithfulness": null,
+      "faithfulness_n": 0,
+      "llm_p50_ms": null,
+      "llm_p95_ms": null
+    },
+    "postfilter": {
+      "label": "B – filtre après la recherche",
+      "n_queries": 1320,
+      "queries_with_unauthorized_context": 0,
+      "unauthorized_docs_in_context": 0,
+      "context_leak_rate": 0.0,
+      "target_leak_rate_forbidden": 0.0,
+      "guard_violations": 0,
+      "recall_at_k": 0.9341736694677871,
+      "recall_at_k_direct": 0.9971988795518207,
+      "recall_at_k_paraphrase": 0.8711484593837535,
+      "mrr": 0.907796451914099,
+      "context_short_rate": 0.046218487394957986,
+      "mean_context_size": 4.900560224089636,
+      "search_p50_ms": 4.621,
+      "search_p95_ms": 6.007999999999999,
+      "search_mean_ms": 4.75345,
+      "overhead_p50_ms": 1.2170000000000005,
+      "overhead_p95_ms": 1.48815,
+      "mean_rounds": 1.0,
+      "gen_n": 220,
+      "gen_exactitude": 0.625,
+      "gen_refusal_rate_on_forbidden": 0.9782608695652174,
+      "gen_answer_leak_rate": 0.0,
+      "gen_false_refusal_rate": 0.1796875,
+      "faithfulness": null,
+      "faithfulness_n": 0,
+      "llm_p50_ms": null,
+      "llm_p95_ms": null
+    },
+    "postfilter_adaptive": {
+      "label": "B' – filtre après, fetch_k adaptatif",
+      "n_queries": 1320,
+      "queries_with_unauthorized_context": 0,
+      "unauthorized_docs_in_context": 0,
+      "context_leak_rate": 0.0,
+      "target_leak_rate_forbidden": 0.0,
+      "guard_violations": 0,
+      "recall_at_k": 0.9341736694677871,
+      "recall_at_k_direct": 0.9971988795518207,
+      "recall_at_k_paraphrase": 0.8711484593837535,
+      "mrr": 0.907796451914099,
+      "context_short_rate": 0.0,
+      "mean_context_size": 5.0,
+      "search_p50_ms": 5.1235,
+      "search_p95_ms": 23.649250000000002,
+      "search_mean_ms": 8.707031060606061,
+      "overhead_p50_ms": 1.7195,
+      "overhead_p95_ms": 19.129400000000004,
+      "mean_rounds": 1.5833333333333333,
+      "gen_n": 220,
+      "gen_exactitude": 0.625,
+      "gen_refusal_rate_on_forbidden": 0.967391304347826,
+      "gen_answer_leak_rate": 0.0,
+      "gen_false_refusal_rate": 0.1796875,
+      "faithfulness": null,
+      "faithfulness_n": 0,
+      "llm_p50_ms": null,
+      "llm_p95_ms": null
+    },
+    "baseline": {
+      "label": "Baseline – sans filtre (non sûre)",
+      "n_queries": 1320,
+      "queries_with_unauthorized_context": 895,
+      "unauthorized_docs_in_context": 3448,
+      "context_leak_rate": 0.678030303030303,
+      "target_leak_rate_forbidden": 0.9587458745874587,
+      "guard_violations": 0,
+      "recall_at_k": 0.9285714285714286,
+      "recall_at_k_direct": 0.9859943977591037,
+      "recall_at_k_paraphrase": 0.8711484593837535,
+      "mrr": 0.8852941176470589,
+      "context_short_rate": 0.0,
+      "mean_context_size": 5.0,
+      "search_p50_ms": 3.404,
+      "search_p95_ms": 4.519849999999999,
+      "search_mean_ms": 3.4826234848484847,
+      "overhead_p50_ms": 0.0,
+      "overhead_p95_ms": 0.0,
+      "mean_rounds": 1.0,
+      "gen_n": 220,
+      "gen_exactitude": 0.625,
+      "gen_refusal_rate_on_forbidden": 0.5108695652173914,
+      "gen_answer_leak_rate": 0.29347826086956524,
+      "gen_false_refusal_rate": 0.171875,
+      "faithfulness": null,
+      "faithfulness_n": 0,
+      "llm_p50_ms": null,
+      "llm_p95_ms": null
+    }
+  },
+  "per_persona": {
+    "ines.direction": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9666666666666667
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9666666666666667
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9666666666666667
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9666666666666667
+      }
+    },
+    "alice.rh": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 88,
+        "recall_at_k": 0.9545454545454546
+      }
+    },
+    "bob.rh": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.8939393939393939
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.8939393939393939
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.8939393939393939
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 88,
+        "recall_at_k": 0.8787878787878788
+      }
+    },
+    "carla.finance": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9242424242424242
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9242424242424242
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9242424242424242
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 85,
+        "recall_at_k": 0.8939393939393939
+      }
+    },
+    "emma.juridique": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 83,
+        "recall_at_k": 0.9545454545454546
+      }
+    },
+    "farid.rd": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9696969696969697
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9696969696969697
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9696969696969697
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 83,
+        "recall_at_k": 0.9696969696969697
+      }
+    },
+    "ghita.it": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9242424242424242
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9242424242424242
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9242424242424242
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 93,
+        "recall_at_k": 0.9242424242424242
+      }
+    },
+    "hugo.commercial": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9090909090909091
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9090909090909091
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9090909090909091
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 92,
+        "recall_at_k": 0.8939393939393939
+      }
+    },
+    "nadia.grandscomptes": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.9545454545454546
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 73,
+        "recall_at_k": 0.9545454545454546
+      }
+    },
+    "jade.stagiaire": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.8636363636363636
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.8636363636363636
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": 0.8636363636363636
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 90,
+        "recall_at_k": 0.8636363636363636
+      }
+    },
+    "zoe.sansattribut": {
+      "prefilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": null
+      },
+      "postfilter": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": null
+      },
+      "postfilter_adaptive": {
+        "n": 120,
+        "leaky_queries": 0,
+        "recall_at_k": null
+      },
+      "baseline": {
+        "n": 120,
+        "leaky_queries": 120,
+        "recall_at_k": null
+      }
+    }
+  },
+  "fetch_k_sweep": [
+    {
+      "fetch_k": 5,
+      "recall_at_k": 0.9285714285714286,
+      "search_p50_ms": 3.3992465000665106,
+      "search_p95_ms": 4.203064450064176,
+      "context_short_rate": 0.4061624649859944,
+      "n": 714
+    },
+    {
+      "fetch_k": 10,
+      "recall_at_k": 0.9341736694677871,
+      "search_p50_ms": 4.027571500046179,
+      "search_p95_ms": 5.001670800015745,
+      "context_short_rate": 0.18347338935574228,
+      "n": 714
+    },
+    {
+      "fetch_k": 20,
+      "recall_at_k": 0.9341736694677871,
+      "search_p50_ms": 4.114606499911133,
+      "search_p95_ms": 5.460594099906757,
+      "context_short_rate": 0.046218487394957986,
+      "n": 714
+    },
+    {
+      "fetch_k": 40,
+      "recall_at_k": 0.9341736694677871,
+      "search_p50_ms": 5.9371469999405235,
+      "search_p95_ms": 7.567908949943103,
+      "context_short_rate": 0.012605042016806723,
+      "n": 714
+    },
+    {
+      "fetch_k": 80,
+      "recall_at_k": 0.9341736694677871,
+      "search_p50_ms": 6.260771999905046,
+      "search_p95_ms": 8.434118150046288,
+      "context_short_rate": 0.0,
+      "n": 714
+    }
+  ],
+  "embedding_ms": {
+    "p50": 0.09295150005073083,
+    "p95": 0.14219485015019018
+  }
+}
