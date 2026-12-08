@@ -62,8 +62,20 @@ app/web/                interface F7 (OIDC, changer d'utilisateur, journal)
 corpus/                 324 documents, faits de référence, matrice de droits (générateur à graine fixe)
 keycloak/               realm généré par scripts/build_realm.py (aucun secret : placeholders ${...})
 eval/                   1 320 questions (120 par rôle) et banc d'évaluation
-docs/                   note de cadrage + protocole, matrice de droits, démo du jalon 2, fiches
+docs/                   note de cadrage + protocole, matrice de droits, tableau comparatif,
+                        démo et entraînement du jalon 2, fiches d'avancement
+eval/scale_experiment.py  montée en charge : HNSW vs recherche exacte, 10 000 à 40 000 distracteurs
+scripts/record_demo_video.py  vidéo de secours enregistrée dans un vrai navigateur
 ```
+
+## Principaux résultats
+
+Run `20261208T001822Z_80cd178` (1 320 questions, identités issues de vrais jetons Keycloak) :
+- **fuites dans le contexte :** A 0, B 0, baseline 895 ;
+- **Recall@5 :** A 93,4 %, B 93,4 %, baseline 92,9 % ;
+- **surcoût médian de la recherche :** A −0,07 ms, B +1,22 ms.
+
+Détails et montée en charge : [`docs/tableau_comparatif.md`](docs/tableau_comparatif.md). Ces chiffres ont été obtenus avec les modèles de repli ; ils sont à refaire avec Ollama.
 
 ## Reproductibilité et sécurité
 

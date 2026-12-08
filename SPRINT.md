@@ -17,6 +17,9 @@ Mise à jour : 8 décembre 2026 · Prochain jalon : **jalon 2, jeudi 10 décembr
 | **Lancer la pile complète sur nos machines avec Ollama** | M1 + M2 | ⏳ Avant le 9 déc. |
 | **Premier run d'évaluation avec bge-m3 / qwen2.5** | M2 | ⏳ Avant le 9 déc. |
 | Répétition de la démo du jalon 2 (`docs/jalon2_demo.md`) | M1 + M2 | ⏳ 9 déc. |
-| Fidélité par LLM juge sur l'échantillon + grille manuelle de 30 réponses | M2 | Séance 5 |
-| Expérience HNSW forcé à grande échelle (risque « rappel dégradé ») | M2 | Séance 5 |
-| Rapport final, vidéo de secours | M1 + M2 | Séances 6–7 |
+| Fidélité par LLM juge + grille manuelle de 30 réponses (code prêt, run avec qwen2.5 à faire) | M2 | ⏳ Séance 5 |
+| Expérience de montée en charge (10 000 et 40 000 distracteurs, HNSW vs exact, ef = 512) | M2 | ✅ Fait |
+| Tableau comparatif des stratégies (`docs/tableau_comparatif.md`) | M2 | ✅ Fait |
+| Vidéo de secours (`scripts/record_demo_video.py`) | M1 | ✅ Fait (à réenregistrer avec Ollama) |
+| Rapport final : rédigé, à compléter avec les chiffres bge-m3 / qwen2.5 | M1 + M2 | ⏳ Séances 6–7 |
+| Relancer `run_eval.py` et `scale_experiment.py` avec Ollama, mettre à jour rapport et diaporama | M1 + M2 | ⏳ |
