@@ -8,5 +8,5 @@
 | **Non fait, et pourquoi** | Fidélité par LLM juge : le code est prêt, mais il faut un run avec qwen2.5 (long sur processeur) ; prévu en séance 5. |
 | **Point de blocage** | Aucun. Point d'attention : le premier lancement télécharge environ 3 Go de modèles. |
 | **Dernière mesure obtenue** | Run `20261208T001822Z_80cd178`, avec les modèles de repli (`hashing` + `extractive`) qui valident la chaîne de mesure. Fuites dans le contexte : A **0** / 1 320, B **0** / 1 320, baseline **895** / 1 320. Recall@5 : A 93,4 %, B 93,4 %, baseline 92,9 %. Recherche p50 / p95 : A 3,33 / 4,33 ms, B 4,62 / 6,01 ms, baseline 3,40 / 4,52 ms. _À remplacer par le run bge-m3 / qwen2.5._ |
-| **Lien vers le code (commit)** | _à compléter après le push_ |
+| **Lien vers le code (commit)** | _à compléter : commit du MVP dans le dépôt de l'équipe_ |
 | **Tâches fixées pour la semaine suivante** | Run complet avec les vrais modèles et le juge de fidélité ; grille manuelle de 30 réponses ; expérience HNSW forcé à grande échelle ; tableau comparatif des deux stratégies. |
