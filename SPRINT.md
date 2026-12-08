@@ -1,6 +1,6 @@
 # SPRINT — suivi des tâches
 
-Mise à jour : 8 décembre 2026 · Prochain jalon : **jalon 2, jeudi 10 décembre** (MVP en direct).
+Mise à jour : 8 décembre 2026 · Prochain jalon : **jalon 2, jeudi 10 décembre** (MVP en direct) · dépôt final : 3 janvier 2027.
 
 | Tâche | Responsable | État |
 |---|---|---|
@@ -14,6 +14,10 @@ Mise à jour : 8 décembre 2026 · Prochain jalon : **jalon 2, jeudi 10 décembr
 | 1 320 questions (120 par rôle, dont 606 pièges) | M2 | ✅ Fait |
 | Banc d'évaluation tracé (A1, A2, A3) | M2 | ✅ Fait |
 | docker compose + `run.sh` | M1 | ✅ Fait |
+| Démo navigateur vérifiée contre Python (`webdemo/`, `scripts/check_web_engine.js`) | M1 | ✅ Fait |
+| Lancement Windows (`run.ps1`) et mode léger sans Ollama, `GUIDE_TEST.md` | M1 | ✅ Fait (`run.ps1` à essayer sur un PC Windows) |
+| Fiches d'avancement des séances 2 à 7 (`docs/fiches/`) | M1 + M2 | ✅ 2 à 4 rédigées · 5 à 7 à compléter la veille de chaque séance |
+| Diaporama de soutenance (15 min + annexes) | M1 + M2 | ✅ Fait (chiffres à mettre à jour après le run Ollama) |
 | **Lancer la pile complète sur nos machines avec Ollama** | M1 + M2 | ⏳ Avant le 9 déc. |
 | **Premier run d'évaluation avec bge-m3 / qwen2.5** | M2 | ⏳ Avant le 9 déc. |
 | Répétition de la démo du jalon 2 (`docs/jalon2_demo.md`) | M1 + M2 | ⏳ 9 déc. |

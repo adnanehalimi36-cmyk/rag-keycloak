@@ -66,6 +66,8 @@ keycloak/               realm généré par scripts/build_realm.py (aucun secret
 eval/                   1 320 questions (120 par rôle) et banc d'évaluation
 docs/                   note de cadrage + protocole, matrice de droits, tableau comparatif,
                         démo et entraînement du jalon 2, fiches d'avancement
+webdemo/                démo navigateur autonome (même moteur, vérifié contre Python)
+GUIDE_TEST.md           tests manuels et automatiques pas à pas, résultats attendus, dépannage
 eval/scale_experiment.py  montée en charge : HNSW vs recherche exacte, 10 000 à 40 000 distracteurs
 scripts/record_demo_video.py  vidéo de secours enregistrée dans un vrai navigateur
 ```
