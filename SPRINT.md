@@ -18,12 +18,12 @@ Mise à jour : 8 décembre 2026 · Prochain jalon : **jalon 2, jeudi 10 décembr
 | Lancement Windows (`run.ps1`) et mode léger sans Ollama, `GUIDE_TEST.md` | M1 | ✅ Fait (`run.ps1` à essayer sur un PC Windows) |
 | Fiches d'avancement des séances 2 à 7 (`docs/fiches/`) | M1 + M2 | ✅ 2 à 4 rédigées · 5 à 7 à compléter la veille de chaque séance |
 | Interface web refaite : barre latérale d'identité, chemin de chaque requête (identité → recherche → filtre → garde-fou → modèle), fuites signalées, journal filtrable | M1 | ✅ Fait |
-| Agent minimal du jalon 1 (`scripts/agent_minimal.py`) et liste de contrôle des jalons 1 et 2 (`docs/jalons_checklist.md`) | M1 + M2 | ✅ Fait |
+| Agent minimal du jalon 1 (`scripts/agent_minimal.py`) et dossier `jalons/` (une fiche par jalon, suivant la fiche de la prof) | M1 + M2 | ✅ Fait |
 | Diaporama du jalon 1 (5 min, découpé comme la fiche, notes d'orateur) | M1 + M2 | ✅ Fait |
 | Diaporama de soutenance (15 min + annexes) | M1 + M2 | ✅ Fait (chiffres à mettre à jour après le run Ollama) |
 | **Lancer la pile complète sur nos machines avec Ollama** | M1 + M2 | ⏳ Avant le 9 déc. |
 | **Premier run d'évaluation avec bge-m3 / qwen2.5** | M2 | ⏳ Avant le 9 déc. |
-| Répétition de la démo du jalon 2 (`docs/jalon2_demo.md`) | M1 + M2 | ⏳ 9 déc. |
+| Répétition de la démo du jalon 2 (`jalons/jalon2/JALON2.md`) | M1 + M2 | ⏳ 9 déc. |
 | Fidélité par LLM juge + grille manuelle de 30 réponses (code prêt, run avec qwen2.5 à faire) | M2 | ⏳ Séance 5 |
 | Expérience de montée en charge (10 000 et 40 000 distracteurs, HNSW vs exact, ef = 512) | M2 | ✅ Fait |
 | Tableau comparatif des stratégies (`docs/tableau_comparatif.md`) | M2 | ✅ Fait |
