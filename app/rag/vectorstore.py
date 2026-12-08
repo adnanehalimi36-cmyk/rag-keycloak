@@ -30,9 +30,13 @@ class VectorStore:
     def __init__(self, url: str, collection: str):
         self.client = QdrantClient(url=url, timeout=60)
         self.collection = collection
+        # None = Qdrant choisit (HNSW ou parcours exact) ; SearchParams(exact=True) = référence exacte
+        self.search_params: models.SearchParams | None = None
 
     # ------------------------------------------------------------------ ingestion
     def recreate(self, dim: int, force_hnsw: bool = False) -> None:
+        """Recrée la collection. force_hnsw : construit le graphe HNSW même pour une
+        petite collection (sinon Qdrant fait une recherche exacte sous ~10 000 Ko)."""
         if self.client.collection_exists(self.collection):
             self.client.delete_collection(self.collection)
         hnsw = models.HnswConfigDiff(m=16, ef_construct=100,
@@ -82,6 +86,7 @@ class VectorStore:
         res = self.client.query_points_groups(
             self.collection, query=vector, group_by="doc_id", limit=limit,
             group_size=chunks_per_doc, query_filter=flt, with_payload=True,
+            search_params=self.search_params,
         )
         out = []
         for g in res.groups:
