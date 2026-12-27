@@ -10,5 +10,5 @@
 | **Non fait, et pourquoi** | Realm Keycloak : prévu pour la séance 3, une fois les comptes de démonstration fixés. |
 | **Point de blocage** | Aucun. |
 | **Dernière mesure obtenue** | Corpus : 324 documents, 342 faits uniques (contrôle automatique d'unicité, sous-chaînes comprises) ; deux générations successives donnent des fichiers identiques. |
-| **Lien vers le code (commit)** | _à compléter : commit du corpus dans le dépôt GitHub_ |
+| **Lien vers le code (commit)** | `80cd178` (8 déc. 2026) : premier commit du dépôt, il regroupe le travail des séances 2 à 4 |
 | **Tâches fixées pour la semaine suivante** | Realm Keycloak (rôles, attribut, mappers). Validation des jetons. Ingestion Qdrant. Stratégie A. Squelette d'interface avec connexion OIDC. |

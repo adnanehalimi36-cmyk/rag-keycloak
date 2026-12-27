@@ -98,8 +98,8 @@ Les résultats sont écrits dans `eval/results/<date>_<commit>/summary.md`. Rés
 | Mesure | Mode léger | Mode complet |
 |---|---|---|
 | Requêtes avec un document interdit : A / B | **0 / 0** | **0 / 0** (ne dépend pas du modèle) |
-| Requêtes avec fuite, baseline | 895 / 1 320 | du même ordre |
-| Recall@5 : A / B / baseline | 93,4 % / 93,4 % / 92,9 % (identiques au rapport) | à mesurer : ce sont les chiffres à reporter dans le rapport |
+| Requêtes avec fuite, baseline | 895 / 1 320 | 924 / 1 320 |
+| Recall@5 : A / B / baseline | 93,4 % / 93,4 % / 92,9 % (identiques au rapport) | 100 % / 100 % / 99,7 % (run du 27 déc.) |
 
 ## 7. Arrêter, réinitialiser
 

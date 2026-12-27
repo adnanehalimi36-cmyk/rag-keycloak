@@ -10,5 +10,5 @@
 | **Non fait, et pourquoi** | Stratégie B, garde-fou et journal : planifiés pour le MVP (séance 4). |
 | **Point de blocage** | Keycloak ≥ 24 ignore un attribut non déclaré dans le profil utilisateur : `clearance` n'apparaissait pas dans le jeton. Résolu en déclarant l'attribut dans le realm. |
 | **Dernière mesure obtenue** | Test d'équivalence : le filtre Qdrant renvoie exactement les documents autorisés par la règle Python, pour les 256 combinaisons départements × habilitation. |
-| **Lien vers le code (commit)** | _à compléter_ |
+| **Lien vers le code (commit)** | `80cd178` (8 déc. 2026) : premier commit du dépôt, il regroupe le travail des séances 2 à 4 |
 | **Tâches fixées pour la semaine suivante** | Stratégie B et variante adaptative. Garde-fou. Journal des accès. Changement d'utilisateur. Jeu de 1 320 questions. Banc d'évaluation tracé. |

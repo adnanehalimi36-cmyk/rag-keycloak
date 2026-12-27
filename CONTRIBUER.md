@@ -15,7 +15,7 @@ Le jalon 1 note le dépôt Git (2 pts) : les commits doivent venir **de ton comp
 3. Relier le dossier à ton dépôt et envoyer le projet :
    ```
    git remote add origin https://github.com/adnanehalimi36-cmyk/rag-keycloak.git
-   git push -u origin master
+   git push -u origin main
    ```
    Une fenêtre de connexion GitHub s'ouvre la première fois : connecte-toi.
 
@@ -33,13 +33,13 @@ Règles simples :
 - Plusieurs petits commits répartis sur les séances valent mieux qu'un gros commit la veille.
 - Ne jamais commiter le fichier `.env` (il contient les mots de passe ; il est déjà exclu par `.gitignore`).
 
-## Premiers commits à faire (avant le jalon 2)
+## Commits à faire avant le dépôt final (3 janvier 2027)
 
 | Fichier | Modification | Message de commit |
 |---|---|---|
-| `docs/fiches/fiche_seance5.md` | Remplir la fiche de la séance (la veille) | `Fiche d'avancement séance 5` |
-| `SPRINT.md` | Mettre à jour l'état de tes tâches | `SPRINT : avancement de la semaine` |
-| `eval/results/` | Lancer l'évaluation avec les vrais modèles (`run_eval.py`) et commiter le dossier du run | `Évaluation avec bge-m3 et qwen2.5` |
+| `eval/results/20261227T214601Z_7ba1a4c/grille_manuelle_a_valider.csv` | Lire les 30 réponses et remplir les colonnes 0/1 | `Grille manuelle de 30 réponses` |
+| `docs/fiches/fiche_seance7.md` | Remplir la fiche après la répétition générale | `Fiche d'avancement séance 7` |
+| `SPRINT.md` | Mettre à jour l'état des tâches | `SPRINT : avancement de la semaine` |
 
 Vérifier sur GitHub : onglet **Insights → Contributors**, ton compte doit apparaître.
 

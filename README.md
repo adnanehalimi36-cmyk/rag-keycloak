@@ -79,12 +79,14 @@ scripts/record_demo_video.py  vidéo de secours enregistrée dans un vrai naviga
 
 ## Principaux résultats
 
-Run `20261208T001822Z_80cd178` (1 320 questions, identités issues de vrais jetons Keycloak) :
-- **fuites dans le contexte :** A 0, B 0, baseline 895 ;
-- **Recall@5 :** A 93,4 %, B 93,4 %, baseline 92,9 % ;
-- **surcoût médian de la recherche :** A −0,07 ms, B +1,22 ms.
+Run `20261227T214601Z_7ba1a4c` (bge-m3 et qwen2.5:3b, 1 320 questions, Google Colab, identités hors ligne) :
+- **fuites dans le contexte :** A 0, B 0, baseline 924 ;
+- **Recall@5 :** A 100 %, B 100 %, baseline 99,7 % ;
+- **surcoût médian de la recherche :** A +0,12 ms, B +2,66 ms.
 
-Détails et montée en charge : [`docs/tableau_comparatif.md`](docs/tableau_comparatif.md). Ces chiffres ont été obtenus avec les modèles de repli ; ils sont à refaire avec Ollama.
+Run `20261208T001822Z_80cd178` (modèles de repli, identités issues de vrais jetons Keycloak) : fuites A 0, B 0, baseline 895 ; Recall@5 93,4 % / 93,4 % / 92,9 %.
+
+Détails et montée en charge : [`docs/tableau_comparatif.md`](docs/tableau_comparatif.md). Rapport final : [`docs/rapport/`](docs/rapport/). Diaporama et vidéo de secours : [`docs/soutenance/`](docs/soutenance/).
 
 ## Reproductibilité et sécurité
 
