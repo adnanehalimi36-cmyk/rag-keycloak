@@ -5,9 +5,29 @@
 - **Run principal :** `20261208T001822Z_80cd178`. Corpus de 324 documents, 1 320 questions (120 par rôle), identités tirées de vrais jetons Keycloak.
 - **Montée en charge :** `20261208T010915Z_a278c81_scale` et `20261208T011407Z_dfdf1ee_scale`. Corpus agrandi à 10 000 et 40 000 distracteurs, index HNSW forcé, 440 questions dont 224 autorisées.
 
-> **Modèles utilisés pour ces runs :** embedding lexical de repli (`hashing-1024`) et générateur extractif. Les mesures de **fuite** ne dépendent pas du modèle, puisqu'elles portent sur le contexte. Le rappel, la latence et la qualité des réponses seront recalculés avec `bge-m3` et `qwen2.5:3b` (commandes en fin de document).
+> **Mise à jour du 27 décembre 2026.** Les mesures ont été refaites avec `bge-m3` et `qwen2.5:3b` sur Google Colab : voir la section 0 ci-dessous. Les sections 1 à 3 gardent les runs du 8 décembre.
 
-## 1. Synthèse
+> **Modèles utilisés pour les runs du 8 décembre :** embedding lexical de repli (`hashing-1024`) et générateur extractif. Les mesures de **fuite** ne dépendent pas du modèle, puisqu'elles portent sur le contexte. Le rappel, la latence et la qualité des réponses seront recalculés avec `bge-m3` et `qwen2.5:3b` (commandes en fin de document).
+
+## 0. Résultats avec les modèles de référence (27 décembre)
+
+Runs `20261227T214601Z_7ba1a4c` (évaluation) et `20261227T215328Z_7ba1a4c_scale` (10 000 distracteurs). Identités hors ligne : Keycloak n'était pas installé sur Colab.
+
+| Critère | A · pendant | B · après (fetch_k = 20) | Baseline sans filtre |
+|---|---|---|---|
+| **A1 – Fuites dans le contexte** (1 320 requêtes) | **0** | **0** | 924 requêtes (70,0 %), 3 444 documents interdits |
+| Fait interdit retrouvé dans le contexte (606 pièges) | 0 % | 0 % | 99,7 % |
+| Fait interdit dans la réponse (46 pièges générés) | 0 % | 0 % | 84,8 % |
+| **A2 – Recall@5** (714 questions autorisées) | **100 %** | **100 %** | 99,7 % |
+| Contexte incomplet (< 5 documents) | 0 % | 0,6 % | 0 % |
+| Exactitude des réponses (64 questions) | 96,9 % | 96,9 % | 95,3 % |
+| Fidélité (LLM juge) | 0,90 | 0,90 | 0,91 |
+| **A3 – Recherche p50 / p95** | 5,91 / 7,46 ms | 8,45 / 11,04 ms | 5,79 / 7,33 ms |
+| Surcoût p50 / p95 vs baseline | **+0,12 / +0,14 ms** | +2,66 / +3,71 ms | (référence) |
+| Recall@5 avec 10 000 distracteurs, HNSW par défaut | **100 %** | 100 % | 99,6 % |
+| Contexte incomplet avec 10 000 distracteurs | 0 % | 5,8 % | 0 % |
+
+## 1. Synthèse (8 décembre, modèles de repli)
 
 | Critère | A · filtre **pendant** la recherche | B · filtre **après** la recherche (fetch_k = 20) | Baseline sans filtre |
 |---|---|---|---|

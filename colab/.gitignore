@@ -1,0 +1,3 @@
+# Fichiers à envoyer ou à recevoir de Colab : ne pas versionner
+*.bundle
+*.zip

@@ -1,0 +1,105 @@
+{
+  "date_utc": "2026-12-27T21:46:01+00:00",
+  "label": "bge-m3 + qwen2.5:3b (Colab GPU)",
+  "git": {
+    "commit": "7ba1a4c8cb56b809c0706c9f27757f1368762edd",
+    "short": "7ba1a4c",
+    "dirty": false
+  },
+  "identity_source": "offline",
+  "strategies": [
+    "prefilter",
+    "postfilter",
+    "postfilter_adaptive",
+    "baseline"
+  ],
+  "params": {
+    "k": 5,
+    "fetch_k": 20,
+    "max_fetch_k": 160,
+    "chunks_per_doc": 2,
+    "generate_per_persona": 10,
+    "judge": true,
+    "seed": 42,
+    "fetch_k_sweep": "5,10,20,40,80"
+  },
+  "embedder": {
+    "backend": "ollama",
+    "model": "bge-m3",
+    "dim": 1024,
+    "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+  },
+  "llm": {
+    "backend": "ollama",
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "index": {
+    "date": "2026-12-27T20:59:44+00:00",
+    "corpus_sha256": "03256ec3c062647926381fb6a03ed4ffdfd242597be859429812fb46737c0cc5",
+    "documents": 324,
+    "chunks": 353,
+    "points": 353,
+    "embedder": {
+      "backend": "ollama",
+      "model": "bge-m3",
+      "dim": 1024,
+      "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+    },
+    "embed_seconds": 10.48,
+    "collection": "zenlum_docs",
+    "force_hnsw": false,
+    "indexed_vectors": 0
+  },
+  "settings": {
+    "corpus_dir": "/content/rag-keycloak/corpus",
+    "qdrant_url": "http://127.0.0.1:6333",
+    "collection": "zenlum_docs",
+    "qdrant_force_hnsw": false,
+    "embed_backend": "ollama",
+    "embed_model": "bge-m3",
+    "llm_backend": "ollama",
+    "llm_model": "qwen2.5:3b",
+    "llm_temperature": 0.0,
+    "llm_num_ctx": 4096,
+    "ollama_url": "http://127.0.0.1:11434",
+    "seed": 42,
+    "top_k": 5,
+    "chunks_per_doc": 2,
+    "postfilter_fetch_k": 20,
+    "postfilter_max_fetch_k": 160,
+    "oidc_issuer": "http://localhost:8080/realms/zenlum",
+    "oidc_internal_base": "http://localhost:8080/realms/zenlum",
+    "oidc_client_id": "rag-app",
+    "oidc_audience": "rag-app",
+    "app_public_url": "http://localhost:8000",
+    "log_dir": "/content/logs",
+    "demo_allow_baseline": false,
+    "cookie_secure": false
+  },
+  "questions": {
+    "n": 1320,
+    "per_persona": {
+      "ines.direction": 120,
+      "alice.rh": 120,
+      "bob.rh": 120,
+      "carla.finance": 120,
+      "emma.juridique": 120,
+      "farid.rd": 120,
+      "ghita.it": 120,
+      "hugo.commercial": 120,
+      "nadia.grandscomptes": 120,
+      "jade.stagiaire": 120,
+      "zoe.sansattribut": 120
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "duration_s": 2308.6
+}

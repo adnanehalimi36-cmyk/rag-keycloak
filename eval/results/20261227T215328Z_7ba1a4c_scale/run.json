@@ -1,0 +1,30 @@
+{
+  "date_utc": "2026-12-27T21:53:28+00:00",
+  "git": {
+    "commit": "7ba1a4c8cb56b809c0706c9f27757f1368762edd",
+    "short": "7ba1a4c",
+    "dirty": false
+  },
+  "experiment": "montée en charge, HNSW forcé vs recherche exacte",
+  "params": {
+    "distractors": "10000",
+    "questions_per_persona": 40,
+    "seed": 42,
+    "modes": "hnsw,hnsw_ef512,exact",
+    "k": 5,
+    "fetch_k": 20,
+    "max_fetch_k": 160,
+    "hnsw": {
+      "m": 16,
+      "ef_construct": 100
+    }
+  },
+  "embedder": {
+    "backend": "ollama",
+    "model": "bge-m3",
+    "dim": 1024,
+    "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+  },
+  "questions": 440,
+  "duration_s": 445.8
+}
