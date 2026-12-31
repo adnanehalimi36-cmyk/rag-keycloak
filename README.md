@@ -64,13 +64,14 @@ app/rag/policy.py       règle de droits — SOURCE UNIQUE (filtre Qdrant + vér
 app/rag/strategies.py   baseline, A (prefilter), B (postfilter), B' (postfilter adaptatif)
 app/rag/guard.py        garde-fou F5 : revérifie chaque document avant le LLM
 app/rag/identity.py     validation des jetons (JWKS, iss, aud, exp, typ)
+app/rag/reader.py       mode léger : lecteur entraîné qui choisit la phrase à citer (poids : reader_model.json)
 app/rag/audit.py        journal des accès F6 (SQLite + JSONL)
 app/web/                interface F7 (OIDC, changer d'utilisateur, journal)
 corpus/                 324 documents, faits de référence, matrice de droits (générateur à graine fixe)
-keycloak/               realm généré par scripts/build_realm.py (aucun secret : placeholders ${...})
+keycloak/               realm généré par scripts/build_realm.py (aucun secret : placeholders ${...}) et style de la page de connexion
 eval/                   1 320 questions (120 par rôle) et banc d'évaluation
 docs/                   note de cadrage + protocole, matrice de droits, tableau comparatif,
-                        démo et entraînement du jalon 2, fiches d'avancement
+                        fiches d'avancement, rapport, soutenance, livrables mis en page (docs/pdf/)
 webdemo/                démo navigateur autonome (même moteur, vérifié contre Python)
 GUIDE_TEST.md           tests manuels et automatiques pas à pas, résultats attendus, dépannage
 eval/scale_experiment.py  montée en charge : HNSW vs recherche exacte, 10 000 à 40 000 distracteurs
@@ -96,4 +97,5 @@ Détails et montée en charge : [`docs/tableau_comparatif.md`](docs/tableau_comp
   - régénérer le realm : `python scripts/build_realm.py`.
 - Aucun secret dans le dépôt : `.env` est exclu, et le realm utilise `${DEMO_USER_PASSWORD}`, `${KC_CLIENT_SECRET}`, etc.
 - `DEMO_ALLOW_BASELINE=true` affiche la baseline **non sûre** (en rouge) pour démontrer la fuite. Mettre `false` hors démonstration.
+- Lecteur entraîné du mode léger : `python eval/train_reader.py --out app/rag/reader_model.json` (5 747 questions, graine fixe) ; `--cv documents`, `--cv types` ou `--cv formulations` pour la mesure hors entraînement. `LLM_BACKEND=extractive-overlap` rétablit l'ancien repli, celui des runs déjà enregistrés.
 - Modèles de repli sans téléchargement (`EMBED_BACKEND=hashing`, `LLM_BACKEND=extractive`) : utiles pour les tests ou une machine trop lente. Leurs chiffres ne remplacent pas ceux de bge-m3 / qwen2.5.

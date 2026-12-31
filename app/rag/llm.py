@@ -5,6 +5,8 @@
                   rien générer. Solution de repli pour les tests et les machines sans
                   Ollama : elle sert à faire tourner la chaîne, pas à juger la qualité
                   des réponses. Ce choix est signalé dans chaque run d'évaluation.
+- TrainedReader : même principe, mais la phrase est choisie par un petit modèle entraîné
+                  (reader.py). C'est le mode léger dès que reader_model.json existe.
 """
 from __future__ import annotations
 
@@ -92,7 +94,10 @@ class ExtractiveLLM:
 
 
 def get_llm(settings):
-    if settings.llm_backend == "extractive":
+    if settings.llm_backend == "extractive":           # lecteur entraîné si son modèle est présent
+        from .reader import MODEL_PATH, TrainedReader
+        return TrainedReader.load() if MODEL_PATH.exists() else ExtractiveLLM()
+    if settings.llm_backend == "extractive-overlap":   # ancien repli, pour comparer
         return ExtractiveLLM()
     if settings.llm_backend == "ollama":
         return OllamaLLM(settings.ollama_url, settings.llm_model, settings.llm_temperature,
