@@ -279,6 +279,78 @@ if (form) {
   });
 }
 
+// ------------------------------------------------------------------ banque de questions
+const BANK_PAGE = 12;
+let bankAll = [];
+let bankShown = BANK_PAGE;
+
+const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function askFromBank(question) {
+  document.getElementById("question").value = question;
+  form.requestSubmit();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function bankMatches() {
+  const terms = fold(document.getElementById("bank-search").value).split(/\s+/).filter(Boolean);
+  const dept = document.getElementById("bank-dept").value;
+  const level = document.getElementById("bank-level").value;
+  return bankAll.filter((q) => (!dept || q.department === dept) && (!level || q.level === level)
+    && terms.every((t) => q.folded.includes(t)));
+}
+
+function renderBank() {
+  const rows = bankMatches();
+  document.getElementById("bank-count").textContent = rows.length === bankAll.length
+    ? `${plural(bankAll.length, "question")} sur les documents que vous pouvez lire.`
+    : `${plural(rows.length, "question")} sur ${bankAll.length}.`;
+  const items = rows.slice(0, bankShown).map((q) => {
+    const li = el("li");
+    const b = el("button");
+    b.type = "button";
+    b.appendChild(el("span", "bank-q", q.question));
+    b.appendChild(el("span", "bank-dept", q.department));
+    b.appendChild(el("span", "lvl " + q.level.toLowerCase(), q.level));
+    b.addEventListener("click", () => askFromBank(q.question));
+    li.appendChild(b);
+    return li;
+  });
+  if (!items.length) items.push(el("li", "muted pad", "Aucune question ne correspond à ces filtres."));
+  document.getElementById("bank-list").replaceChildren(...items);
+  document.getElementById("bank-more").hidden = rows.length <= bankShown;
+  document.getElementById("bank-random").disabled = !rows.length;
+}
+
+async function loadBank() {
+  const box = document.getElementById("bank");
+  if (!box) return;
+  const r = await fetch("/api/questions", { credentials: "same-origin" });
+  if (!r.ok) return;
+  bankAll = (await r.json()).map((q) => ({ ...q, folded: fold(q.question) }));
+  if (!bankAll.length) return;                 // aucun document lisible : rien à proposer
+  box.hidden = false;
+  const jump = document.getElementById("bank-jump");
+  jump.textContent = `Voir les ${bankAll.length} questions`;
+  jump.hidden = false;
+  jump.addEventListener("click", () => {
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("bank-search").focus({ preventScroll: true });
+  });
+  renderBank();
+}
+
+if (form) {
+  ["bank-search", "bank-dept", "bank-level"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", () => { bankShown = BANK_PAGE; renderBank(); }));
+  document.getElementById("bank-more").addEventListener("click", () => { bankShown += 4 * BANK_PAGE; renderBank(); });
+  document.getElementById("bank-random").addEventListener("click", () => {
+    const rows = bankMatches();
+    askFromBank(rows[Math.floor(Math.random() * rows.length)].question);
+  });
+  loadBank();
+}
+
 // ------------------------------------------------------------------ journal des accès
 let auditRows = [];
 

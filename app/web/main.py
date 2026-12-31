@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import json
 import secrets
 import threading
 import time
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -254,6 +256,36 @@ def api_me(request: Request):
     if p is None:
         raise HTTPException(401, "Non connecté")
     return p.describe()
+
+
+@lru_cache(maxsize=1)
+def question_bank() -> list[dict]:
+    """Toutes les questions du corpus (deux formulations par fait), sans les réponses."""
+    path = settings.corpus_dir / "facts.jsonl"
+    if not path.exists():
+        return []
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            f = json.loads(line)
+            rows += [{"doc_id": f["doc_id"], "question": f[k]} for k in ("question", "paraphrase")]
+    return rows
+
+
+@app.get("/api/questions")
+def api_questions(request: Request):
+    """Banque de questions du compte connecté. Une question peut révéler l'existence d'un
+    document : seules celles dont le document est lisible par ce compte sont renvoyées."""
+    p = current_principal(request)
+    if p is None:
+        raise HTTPException(401, "Non connecté")
+    entries = rag().registry._entries
+    out = []
+    for q in question_bank():
+        deps, lvl = entries.get(q["doc_id"], (None, None))
+        if deps is not None and is_authorized(p, deps, lvl):
+            out.append({"question": q["question"], "level": LEVELS[lvl], "department": q["doc_id"].split("-")[0]})
+    return out
 
 
 @app.get("/api/audit")
