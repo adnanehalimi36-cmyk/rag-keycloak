@@ -1,6 +1,6 @@
 # Note de cadrage — I1 · RAG à droits d'accès avec Keycloak
 
-**Réalisé par :** Adnane Halimi (projet individuel) — **Encadrement :** Pr. Lalla Amina Charaf — **Version :** jalon 1 (validée le …)
+**Réalisé par :** Adnane Halimi (projet individuel) — **Encadrement :** Pr. Lalla Amina Charaf — **Version :** jalon 1, chiffres du run du 8 décembre · version de 2 pages : `docs/pdf/Note_de_cadrage.pdf`
 
 ## 1. Problème et objectif
 
@@ -64,7 +64,7 @@ L'identité n'est jamais fournie par le navigateur : elle provient du jeton vali
 
 ## 5. Organisation du travail
 
-Projet réalisé **seule** par Adnane Halimi, qui couvre les deux volets :
+Projet **individuel** : Adnane Halimi couvre les deux volets :
 
 | Volet identité et sécurité | Volet RAG et évaluation |
 |---|---|

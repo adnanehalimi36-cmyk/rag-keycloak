@@ -2,12 +2,13 @@
 
 **Sources :** tous les chiffres viennent de runs enregistrés dans `eval/results/` (N5).
 
-- **Run principal :** `20261208T001822Z_80cd178`. Corpus de 324 documents, 1 320 questions (120 par rôle), identités tirées de vrais jetons Keycloak.
+- **Run final, modèles de référence :** `20261227T214601Z_7ba1a4c` et `20261227T215328Z_7ba1a4c_scale` (section 0).
+- **Run du 8 décembre, modèles de repli :** `20261208T001822Z_80cd178`. Corpus de 324 documents, 1 320 questions (120 par rôle), identités tirées de vrais jetons Keycloak.
 - **Montée en charge :** `20261208T010915Z_a278c81_scale` et `20261208T011407Z_dfdf1ee_scale`. Corpus agrandi à 10 000 et 40 000 distracteurs, index HNSW forcé, 440 questions dont 224 autorisées.
 
 > **Mise à jour du 27 décembre 2026.** Les mesures ont été refaites avec `bge-m3` et `qwen2.5:3b` sur Google Colab : voir la section 0 ci-dessous. Les sections 1 à 3 gardent les runs du 8 décembre.
 
-> **Modèles utilisés pour les runs du 8 décembre :** embedding lexical de repli (`hashing-1024`) et générateur extractif. Les mesures de **fuite** ne dépendent pas du modèle, puisqu'elles portent sur le contexte. Le rappel, la latence et la qualité des réponses seront recalculés avec `bge-m3` et `qwen2.5:3b` (commandes en fin de document).
+> **Modèles utilisés pour les runs du 8 décembre :** embedding lexical de repli (`hashing-1024`) et générateur extractif. Les mesures de **fuite** ne dépendent pas du modèle, puisqu'elles portent sur le contexte. Le rappel, la latence et la qualité des réponses ont été recalculés avec `bge-m3` et `qwen2.5:3b` : voir la section 0.
 
 ## 0. Résultats avec les modèles de référence (27 décembre)
 
@@ -77,7 +78,7 @@ Recall@5 sur 224 questions autorisées ; la colonne « stagiaire » correspond a
 2. **Le réglage compense :** avec ef = 512, A revient à 82,6 %, soit 1,8 point sous la référence exacte, pour une latence p50 d'environ 27 ms. A profite plus de ce réglage que B, parce que B filtre après une recherche déjà approximative.
 3. **Avec un filtre restrictif, A résiste mieux que B.** Pour la stagiaire, la plupart des 20 candidats de B sont interdits. La tendance se répète dans les deux runs, mais l'effectif est faible (18 questions).
 4. **Reproductibilité :** la construction du graphe HNSW est parallèle, donc non déterministe ; les chiffres HNSW varient de quelques points d'un run à l'autre, d'où les fourchettes. La recherche exacte donne des valeurs identiques à chaque run.
-5. **Limite :** l'embedding de repli se prête mal à HNSW, ce qui grossit probablement la perte. À refaire avec `bge-m3`.
+5. **Limite :** l'embedding de repli se prête mal à HNSW, ce qui grossit probablement la perte. Avec `bge-m3` et 10 000 distracteurs, A garde un Recall@5 de 100 % (section 0) ; le test à 40 000 reste à faire.
 
 ## 4. Recommandation
 
