@@ -67,10 +67,10 @@ app/rag/identity.py     validation des jetons (JWKS, iss, aud, exp, typ)
 app/rag/audit.py        journal des accès F6 (SQLite + JSONL)
 app/web/                interface F7 (OIDC, changer d'utilisateur, journal)
 corpus/                 324 documents, faits de référence, matrice de droits (générateur à graine fixe)
-keycloak/               realm généré par scripts/build_realm.py (aucun secret : placeholders ${...})
+keycloak/               realm généré par scripts/build_realm.py (aucun secret : placeholders ${...}) et style de la page de connexion
 eval/                   1 320 questions (120 par rôle) et banc d'évaluation
 docs/                   note de cadrage + protocole, matrice de droits, tableau comparatif,
-                        démo et entraînement du jalon 2, fiches d'avancement
+                        fiches d'avancement, rapport, soutenance, livrables mis en page (docs/pdf/)
 webdemo/                démo navigateur autonome (même moteur, vérifié contre Python)
 GUIDE_TEST.md           tests manuels et automatiques pas à pas, résultats attendus, dépannage
 eval/scale_experiment.py  montée en charge : HNSW vs recherche exacte, 10 000 à 40 000 distracteurs
