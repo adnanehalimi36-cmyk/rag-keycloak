@@ -1,6 +1,7 @@
 {
   "realm": "zenlum",
   "displayName": "Zenlum SA (entreprise fictive)",
+  "loginTheme": "zenlum",
   "enabled": true,
   "sslRequired": "external",
   "registrationAllowed": false,

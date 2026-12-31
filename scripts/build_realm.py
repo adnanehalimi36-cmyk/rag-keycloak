@@ -89,6 +89,7 @@ def build() -> dict:
     return {
         "realm": REALM,
         "displayName": "Zenlum SA (entreprise fictive)",
+        "loginTheme": "zenlum",
         "enabled": True,
         "sslRequired": "external",
         "registrationAllowed": False,

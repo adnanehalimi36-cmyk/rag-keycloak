@@ -1,0 +1,26 @@
+/* Zenlum : même palette que app/web/static/style.css */
+html.login-pf, body#keycloak-bg { font-family: "Inter", "Segoe UI", system-ui, Roboto, Arial, sans-serif; }
+html.login-pf { background: #0E2419; }
+html.login-pf body#keycloak-bg { background: radial-gradient(1200px 600px at -10% -10%, #1E4A33 0%, #0E2419 55%) fixed; min-height: 100vh; }
+.pf-v5-c-login { background: transparent; }
+#kc-header-wrapper { display: flex; align-items: center; justify-content: center; gap: 14px; color: #fff; font-size: 24px; font-weight: 700;
+  letter-spacing: -.01em; text-transform: none; white-space: normal; line-height: 1.25; }
+#kc-header-wrapper::before { content: "Z"; flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(140deg, #2BB566, #17703D); color: #fff; font-size: 24px; font-weight: 800; }
+.pf-v5-c-login__main-header { border-top: 0 !important; }
+.pf-v5-c-login__main { background: #fff; border-top: 0 !important; border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+#kc-page-title { color: #12201A; font-family: inherit; font-size: 25px; font-weight: 700; letter-spacing: -.01em; }
+.pf-v5-c-form__label-text { color: #3D4A43; font-weight: 600; }
+.pf-v5-c-login__main .pf-v5-c-form-control { --pf-v5-c-form-control--after--BorderBottomColor: transparent; --pf-v5-c-form-control--before--BorderColor: transparent;
+  border: 1px solid #CDD6CC; border-radius: 10px; background: #F8FAF7; overflow: hidden; }
+.pf-v5-c-login__main .pf-v5-c-form-control::before, .pf-v5-c-login__main .pf-v5-c-form-control::after { border: 0 !important; }
+.pf-v5-c-login__main .pf-v5-c-form-control:focus-within { border-color: #17703D; box-shadow: 0 0 0 3px #CFE7D8; background: #fff; }
+.pf-v5-c-login__main .pf-v5-c-form-control.pf-m-error { border-color: #B42318; }
+.pf-v5-c-login__main .pf-v5-c-form-control > input { outline: 0 !important; min-height: 44px; }
+.pf-v5-c-login__main .pf-v5-c-input-group { gap: 8px; }
+.pf-v5-c-button.pf-m-control { border-radius: 10px; min-height: 46px; border: 1px solid #CDD6CC; }
+.pf-v5-c-button.pf-m-control::after { border: 0 !important; }
+.pf-v5-c-button.pf-m-primary { background: #17703D; border-radius: 10px; font-weight: 700; min-height: 48px; }
+.pf-v5-c-button.pf-m-primary:hover, .pf-v5-c-button.pf-m-primary:focus { background: #125C32; }
+.pf-v5-c-button.pf-m-primary:focus-visible { outline: 3px solid #2BB566; outline-offset: 2px; }
+.pf-v5-c-button.pf-m-primary:disabled, .pf-v5-c-button.pf-m-primary[aria-disabled="true"] { background: #125C32; color: #fff; }
