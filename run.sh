@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Installation et lancement en une commande (exigence N1).
 #   ./run.sh           mode complet : Keycloak + Qdrant + Ollama (bge-m3, qwen2.5:3b), ~6 Go
+#   ./run.sh --petit-pc  vrai LLM pour un PC de 8 Go (qwen2.5:0.5b guidé par le lecteur)
 #   ./run.sh --leger   mode léger   : sans Ollama ni téléchargement de modèle (machines modestes)
 set -euo pipefail
 cd "$(dirname "$0")"
 
 MODE="complet"
 [ "${1:-}" = "--leger" ] && MODE="leger"
+[ "${1:-}" = "--petit-pc" ] && MODE="petit-pc"
 
 if [ ! -f .env ]; then
   gen() { python3 -c 'import secrets;print(secrets.token_urlsafe(18))' 2>/dev/null || openssl rand -base64 18 | tr -d '/+='; }
@@ -21,8 +23,13 @@ setvar() { if grep -q "^$1=" .env; then sed -i.bak "s|^$1=.*|$1=$2|" .env && rm 
 if [ "$MODE" = "leger" ]; then
   setvar COMPOSE_PROFILES ""; setvar EMBED_BACKEND hashing; setvar LLM_BACKEND extractive
   echo "Mode léger : sans Ollama (embedding lexical, réponses extractives)."
+elif [ "$MODE" = "petit-pc" ]; then
+  setvar COMPOSE_PROFILES llm; setvar EMBED_BACKEND hashing; setvar LLM_BACKEND ollama-guide
+  setvar LLM_MODEL qwen2.5:0.5b; setvar LLM_NUM_CTX 2048; setvar LLM_NUM_THREAD 4
+  echo "Mode petit PC : LLM local qwen2.5:0.5b guidé par le lecteur (premier lancement : ~2,6 Go avec Ollama)."
 else
   setvar COMPOSE_PROFILES llm; setvar EMBED_BACKEND ollama; setvar LLM_BACKEND ollama
+  setvar LLM_MODEL qwen2.5:3b; setvar LLM_NUM_CTX 4096; setvar LLM_NUM_THREAD 0
   echo "Mode complet : premier lancement = téléchargement des modèles (~3 Go)."
 fi
 

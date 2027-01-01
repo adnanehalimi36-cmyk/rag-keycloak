@@ -7,6 +7,8 @@
                   des réponses. Ce choix est signalé dans chaque run d'évaluation.
 - TrainedReader : même principe, mais la phrase est choisie par un petit modèle entraîné
                   (reader.py). C'est le mode léger dès que reader_model.json existe.
+- GuidedLLM     : LLM local pour un PC modeste (guided.py) : le lecteur choisit le passage,
+                  un petit LLM (qwen2.5:0.5b) rédige, puis la réponse est contrôlée.
 """
 from __future__ import annotations
 
@@ -102,4 +104,9 @@ def get_llm(settings):
     if settings.llm_backend == "ollama":
         return OllamaLLM(settings.ollama_url, settings.llm_model, settings.llm_temperature,
                          settings.seed, settings.llm_num_ctx)
+    if settings.llm_backend == "ollama-guide":         # petit LLM guidé par le lecteur
+        from .guided import GuidedLLM
+        from .reader import TrainedReader
+        return GuidedLLM(settings.ollama_url, settings.llm_model, TrainedReader.load(), settings.llm_temperature,
+                         settings.seed, settings.llm_num_ctx, settings.llm_num_thread)
     raise ValueError(f"LLM_BACKEND inconnu : {settings.llm_backend}")

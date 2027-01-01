@@ -1,7 +1,8 @@
 ﻿# run.ps1 - installation et lancement sous Windows (Windows PowerShell 5.1 ou PowerShell 7)
 #   powershell -ExecutionPolicy Bypass -File .\run.ps1          mode complet (Ollama, ~6 Go)
+#   powershell -ExecutionPolicy Bypass -File .\run.ps1 -PetitPC vrai LLM pour un PC de 8 Go (qwen2.5:0.5b, ~2,6 Go à télécharger avec Ollama)
 #   powershell -ExecutionPolicy Bypass -File .\run.ps1 -Leger   mode léger (sans modèle à télécharger)
-param([switch]$Leger)
+param([switch]$Leger, [switch]$PetitPC)
 $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
 $envPath = Join-Path $PSScriptRoot ".env"
@@ -41,8 +42,13 @@ if (-not (Test-Path $envPath)) {
 if ($Leger) {
     Set-EnvVar "COMPOSE_PROFILES" ""; Set-EnvVar "EMBED_BACKEND" "hashing"; Set-EnvVar "LLM_BACKEND" "extractive"
     Write-Host "Mode léger : sans Ollama (embedding lexical, réponses extractives)."
+} elseif ($PetitPC) {
+    Set-EnvVar "COMPOSE_PROFILES" "llm"; Set-EnvVar "EMBED_BACKEND" "hashing"; Set-EnvVar "LLM_BACKEND" "ollama-guide"
+    Set-EnvVar "LLM_MODEL" "qwen2.5:0.5b"; Set-EnvVar "LLM_NUM_CTX" "2048"; Set-EnvVar "LLM_NUM_THREAD" "4"
+    Write-Host "Mode petit PC : LLM local qwen2.5:0.5b guidé par le lecteur (premier lancement = ~2,6 Go avec Ollama)."
 } else {
     Set-EnvVar "COMPOSE_PROFILES" "llm"; Set-EnvVar "EMBED_BACKEND" "ollama"; Set-EnvVar "LLM_BACKEND" "ollama"
+    Set-EnvVar "LLM_MODEL" "qwen2.5:3b"; Set-EnvVar "LLM_NUM_CTX" "4096"; Set-EnvVar "LLM_NUM_THREAD" "0"
     Write-Host "Mode complet : premier lancement = téléchargement des modèles (~3 Go)."
 }
 
