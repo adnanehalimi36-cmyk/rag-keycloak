@@ -11,6 +11,7 @@ from .config import Settings
 from .embeddings import get_embedder
 from .llm import REFUSAL, get_llm
 from .policy import LEVELS, Principal, RightsRegistry
+from .query import question_vector
 from .strategies import STRATEGIES, Retrieval, retrieve
 from .vectorstore import DocHit, VectorStore
 
@@ -27,6 +28,7 @@ class Answer:
     guard_violations: list[str]
     timings: dict = field(default_factory=dict)
     context_doc_ids: list[str] = field(default_factory=list)
+    author: str = ""                 # qui a écrit la réponse : nom du LLM, « lecteur » ou « refus »
 
 
 def context_blocks(docs: list[DocHit]) -> list[str]:
@@ -45,10 +47,11 @@ class RagService:
         self.llm = llm if llm is not None else get_llm(settings)
         self.registry = registry or RightsRegistry.from_csv(settings.rights_path)
         self.audit = audit if audit is not None else AuditLog(settings.log_dir)
+        self._query_cache: dict = {}
 
-    def embed(self, question: str) -> tuple[list[float], float]:
+    def embed(self, question: str, principal: Principal) -> tuple[list[float], float]:
         t0 = time.perf_counter()
-        vec = self.embedder.embed([question])[0]
+        vec = question_vector(self.embedder, self.store, question, principal, self._query_cache)
         return vec, (time.perf_counter() - t0) * 1000
 
     def retrieve(self, principal: Principal, vector: list[float], strategy: str, **kw) -> Retrieval:
@@ -64,7 +67,7 @@ class RagService:
             raise ValueError(f"stratégie inconnue : {strategy}")
         request_id = uuid.uuid4().hex[:12]
         t0 = time.perf_counter()
-        vector, embed_ms = self.embed(question)
+        vector, embed_ms = self.embed(question, principal)
         r = self.retrieve(principal, vector, strategy)
 
         # F5 : garde-fou systématique, sauf pour la baseline qui sert justement
@@ -75,7 +78,7 @@ class RagService:
             g = guard.enforce(principal, r.docs, self.registry)
             allowed, violations = g.allowed, g.violations
 
-        llm_ms = 0.0
+        llm_ms, author = 0.0, "refus"
         if not allowed:
             text, decision = REFUSAL, "refus_aucun_document_autorise"
         else:
@@ -84,7 +87,12 @@ class RagService:
                 decision = "reponse_sans_controle_baseline"
             if generate:
                 t1 = time.perf_counter()
-                text = self.llm.answer(question, context_blocks(allowed))
+                blocks = context_blocks(allowed)
+                if hasattr(self.llm, "write"):
+                    text, author = self.llm.write(question, blocks)
+                else:
+                    text = self.llm.answer(question, blocks)
+                    author = getattr(self.llm, "model", "lecteur") if text != REFUSAL else "refus"
                 llm_ms = (time.perf_counter() - t1) * 1000
             else:
                 text = ""
@@ -98,7 +106,7 @@ class RagService:
             timings={"embed_ms": round(embed_ms, 2), "search_ms": round(r.search_ms, 2),
                      "filter_ms": round(r.filter_ms, 3), "llm_ms": round(llm_ms, 1),
                      "total_ms": round(total_ms, 1), "rounds": r.rounds},
-            context_doc_ids=[d.doc_id for d in allowed],
+            context_doc_ids=[d.doc_id for d in allowed], author=author,
         )
         if log and self.audit:
             self.audit.record(

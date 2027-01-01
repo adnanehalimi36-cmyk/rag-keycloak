@@ -30,6 +30,14 @@ def test_refuses_without_context_or_when_the_subject_is_missing(trained):
     assert trained.answer("Quelle est la capitale de l'Australie ?", [BLOCK]) == REFUSAL
 
 
+def test_understands_synonyms(trained):
+    block = ("[RD-901] Quasar – budget et opération de croissance externe (Confidentiel)\n"
+             "Le budget total du projet Quasar pour 2027 est de 18 400 000 DH.\n\n"
+             "Pour accélérer le projet, la direction envisage le rachat de la start-up Novalux pour 6 000 000 DH.")
+    assert "Novalux" in trained.answer("Quelle acquisition est prévue dans le cadre de Quasar ?", [block])
+    assert "18 400 000 DH" in trained.answer("Combien coûtera le projet Quasar en 2027 ?", [block])
+
+
 def test_only_quotes_the_context(trained, settings):
     facts = [json.loads(x) for x in open(settings.corpus_dir / "facts.jsonl", encoding="utf-8")][:60]
     for f in facts:

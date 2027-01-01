@@ -77,6 +77,17 @@ class VectorStore:
             if offset is None:
                 return ids
 
+    def texts(self, flt: models.Filter | None = None):
+        """(doc_id, titre + texte) de chaque fragment accepté par le filtre."""
+        offset = None
+        while True:
+            pts, offset = self.client.scroll(self.collection, scroll_filter=flt, limit=512, offset=offset,
+                                             with_payload=["doc_id", "title", "text"], with_vectors=False)
+            for p in pts:
+                yield p.payload["doc_id"], f"{p.payload['title']} {p.payload['text']}"
+            if offset is None:
+                return
+
     # ------------------------------------------------------------------ recherche
     def search_docs(self, vector: list[float], limit: int, flt: models.Filter | None = None,
                     chunks_per_doc: int = 2) -> list[DocHit]:
