@@ -13,12 +13,14 @@ Un assistant documentaire (RAG) qui ne recherche et ne cite que les documents qu
 
 ## Installation (une commande)
 
-Prérequis : Docker Desktop (Compose 2.20 ou plus). Le mode complet demande environ 8 Go de mémoire libre ; en dessous, utiliser le mode léger.
+Prérequis : Docker Desktop (Compose 2.20 ou plus). Le mode complet demande environ 8 Go de mémoire libre ; en dessous, utiliser le mode petit PC ou le mode léger.
 
 | Système | Mode complet (Ollama : bge-m3 + qwen2.5:3b) | Mode léger (sans modèle à télécharger) |
 |---|---|---|
 | Windows | `powershell -ExecutionPolicy Bypass -File .\run.ps1` | `powershell -ExecutionPolicy Bypass -File .\run.ps1 -Leger` |
 | Linux, macOS | `./run.sh` | `./run.sh --leger` |
+
+**Mode petit PC (8 Go de mémoire, sans carte graphique) :** `.\run.ps1 -PetitPC` ou `./run.sh --petit-pc`. Un vrai LLM local, qwen2.5:0.5b, rédige la réponse à partir du passage choisi par le lecteur entraîné. Ses chiffres et ses noms sont contrôlés ; en cas d'erreur, ou si Ollama est arrêté, l'application cite le passage exact. L'écran indique toujours qui a écrit la réponse.
 
 Le script crée `.env` avec des secrets aléatoires, puis :
 1. démarre Keycloak (le realm est importé automatiquement), Qdrant et, en mode complet, Ollama ;
@@ -64,7 +66,9 @@ app/rag/policy.py       règle de droits — SOURCE UNIQUE (filtre Qdrant + vér
 app/rag/strategies.py   baseline, A (prefilter), B (postfilter), B' (postfilter adaptatif)
 app/rag/guard.py        garde-fou F5 : revérifie chaque document avant le LLM
 app/rag/identity.py     validation des jetons (JWKS, iss, aud, exp, typ)
+app/rag/query.py        mode léger : requête enrichie (mots rares des documents LISIBLES, synonymes de synonyms.py)
 app/rag/reader.py       mode léger : lecteur entraîné qui choisit la phrase à citer (poids : reader_model.json)
+app/rag/guided.py       mode petit PC : le lecteur choisit le passage, qwen2.5:0.5b rédige, la réponse est contrôlée
 app/rag/audit.py        journal des accès F6 (SQLite + JSONL)
 app/web/                interface F7 (OIDC, changer d'utilisateur, journal)
 corpus/                 324 documents, faits de référence, matrice de droits (générateur à graine fixe)
@@ -97,5 +101,5 @@ Détails et montée en charge : [`docs/tableau_comparatif.md`](docs/tableau_comp
   - régénérer le realm : `python scripts/build_realm.py`.
 - Aucun secret dans le dépôt : `.env` est exclu, et le realm utilise `${DEMO_USER_PASSWORD}`, `${KC_CLIENT_SECRET}`, etc.
 - `DEMO_ALLOW_BASELINE=true` affiche la baseline **non sûre** (en rouge) pour démontrer la fuite. Mettre `false` hors démonstration.
-- Lecteur entraîné du mode léger : `python eval/train_reader.py --out app/rag/reader_model.json` (5 747 questions, graine fixe) ; `--cv documents`, `--cv types` ou `--cv formulations` pour la mesure hors entraînement. `LLM_BACKEND=extractive-overlap` rétablit l'ancien repli, celui des runs déjà enregistrés.
-- Modèles de repli sans téléchargement (`EMBED_BACKEND=hashing`, `LLM_BACKEND=extractive`) : utiles pour les tests ou une machine trop lente. Leurs chiffres ne remplacent pas ceux de bge-m3 / qwen2.5.
+- Lecteur entraîné du mode léger : `python eval/train_reader.py --out app/rag/reader_model.json` (5 823 questions dont 76 hors sujet à refuser, graine fixe) ; `--cv documents`, `--cv types` ou `--cv formulations` pour la mesure hors entraînement. `LLM_BACKEND=extractive-overlap` rétablit l'ancien repli, celui des runs déjà enregistrés.
+- Modèles de repli sans téléchargement (`EMBED_BACKEND=hashing`, `LLM_BACKEND=extractive`) : utiles pour les tests ou une machine trop lente. Leurs chiffres ne remplacent pas ceux de bge-m3 / qwen2.5. `eval/run_eval.py` garde l'embedding brut, sans requête enrichie : les runs enregistrés restent reproductibles.

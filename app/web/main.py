@@ -9,9 +9,11 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import logging
 import secrets
 import threading
 import time
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
@@ -33,7 +35,13 @@ from rag.strategies import LABELS, SAFE_STRATEGIES
 
 HERE = Path(__file__).resolve().parent
 settings = Settings()
-app = FastAPI(title="RAG à droits d'accès – Zenlum", docs_url=None, redoc_url=None)
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    threading.Thread(target=_prepare, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="RAG à droits d'accès – Zenlum", docs_url=None, redoc_url=None, lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
 
@@ -55,7 +63,17 @@ def rag() -> RagService:
     with _rag_lock:
         if _rag is None:
             _rag = RagService(settings)
+            if hasattr(_rag.llm, "warm_up"):
+                _rag.llm.warm_up()
         return _rag
+
+
+def _prepare() -> None:
+    """Prépare le service (et charge le LLM) dès le lancement : la première question n'attend pas."""
+    try:
+        rag()
+    except Exception as err:  # noqa: BLE001 - Qdrant ou Ollama pas encore prêts : nouvel essai à la première question
+        logging.getLogger(__name__).warning("préparation reportée (%s)", type(err).__name__)
 
 
 def allowed_strategies() -> list[str]:
@@ -242,7 +260,7 @@ def api_ask(body: AskBody, request: Request):
     ans = rag().ask(p, body.question.strip(), body.strategy)
     return JSONResponse({
         "request_id": ans.request_id, "strategy": ans.strategy, "strategy_label": LABELS[ans.strategy],
-        "answer": ans.answer, "decision": ans.decision, "sources": ans.sources,
+        "answer": ans.answer, "author": ans.author, "decision": ans.decision, "sources": ans.sources,
         # Seul le NOMBRE de documents retirés est montré, jamais leurs titres :
         # afficher un titre non autorisé serait déjà une fuite.
         "removed_count": ans.removed_count, "guard_violations": len(ans.guard_violations),

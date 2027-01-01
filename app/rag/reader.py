@@ -17,8 +17,10 @@ import re
 from pathlib import Path
 
 from .embeddings import FRENCH_STOPWORDS, _normalize
+from .synonyms import synonyms
 
 MODEL_PATH = Path(__file__).with_name("reader_model.json")
+CAUTION = 1.0             # marge ajoutée quand un mot de la question est inconnu (« … du jardinier »)
 
 _SENT = re.compile(r"(?<=[.!?])\s+|\n+")
 _REF = re.compile(r"^\[([A-Z]+-\d{3})\]")
@@ -26,6 +28,7 @@ _WORD = re.compile(r"[a-z0-9]+")
 _WH = {"combien": "combien", "quand": "quand", "quel": "quel", "quelle": "quel", "quels": "quel",
        "quelles": "quel", "qui": "qui", "comment": "comment"}
 _STOP = {_normalize(w) for w in FRENCH_STOPWORDS}
+_COMPANY = "zenlu"        # racine du nom de l'entreprise : présente ou non, elle ne distingue aucun document
 _MONTHS = "janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre"
 _SHAPES = [
     ("dh", re.compile(r"\d\s*(dh|mad|dirhams)\b")),
@@ -86,17 +89,30 @@ def features(question: str, parsed: list[dict], generic: set[str], hidden: froze
     nombres (doivent figurer dans le document), inconnus (« perçoit », « exactement ») qui ne
     prouvent rien et sont seulement comptés. `hidden` simule des mots inconnus à l'entraînement."""
     q, wh = words(question)
+    if len(q) > 1:
+        q.discard(_COMPANY)
     q_gen = {t for t in q if t in generic and t not in hidden}
     names, context = proper_names(question), set().union(*(b["stems"] for b in parsed))
-    q_ent = {t for t in q - q_gen if t not in hidden and (t in names or t in context)}
+    alike = {stem(t): {stem(w) for w in ws} for t, ws in synonyms(question).items() if stem(t) not in hidden}
+    # « MFA » n'est pas un nom propre manquant si le document écrit « multifacteur »
+    said = {t for t, ws in alike.items() if t not in context and ws & context}
+    q_ent = {t for t in q - q_gen - said if t not in hidden and (t in names or t in context)}
     unknown = len(q) - len(q_gen) - len(q_ent)
+    # un mot inconnu au début (« quelle météo… ») ou à la fin (« … du jardinier ») porte le sujet
+    order = [t for t in map(stem, _WORD.findall(_normalize(question))) if t in q]
+    lost = {"inconnus_part": unknown / (len(q) or 1)} if unknown else {}
+    for name, i in (("inconnu_debut", 0), ("inconnu_fin", -1)):
+        if unknown and order[i] not in q_gen | q_ent | set(alike):
+            lost[name] = 1.0
+    if unknown and not q_gen and not said:
+        lost["sujet_inconnu"] = 1.0                    # « météo à Rabat » : seul le lieu est reconnu
     q = q_gen | q_ent
     n, ne = len(q) or 1, len(q_ent) or 1
     cover = [len(q & b["stems"]) for b in parsed]
     ent_cover = [len(q_ent & b["stems"]) for b in parsed]
     best, best_ent = max(cover, default=0), max(ent_cover, default=0)
     for i, b in enumerate(parsed):
-        base = {"biais": 1.0, "doc_couv": cover[i] / n, "titre_couv": len(q & b["title"]) / n,
+        base = {**lost, "biais": 1.0, "doc_couv": cover[i] / n, "titre_couv": len(q & b["title"]) / n,
                 f"rang:{i}": 1.0, f"inconnus:{min(3, unknown)}": 1.0}
         if cover[i] == best:
             base["doc_meilleur"] = 1.0
@@ -112,6 +128,12 @@ def features(question: str, parsed: list[dict], generic: set[str], hidden: froze
             f = dict(base)
             f["phr_couv"] = len(q & s["stems"]) / n
             f["ent_phr"] = len(q_ent & s["stems"]) / ne
+            same = {t for t, ws in alike.items() if t not in s["stems"] and ws & s["stems"]}
+            if same:                                   # « racheter » et « acquisition » se répondent
+                f["syn_phr"] = len(same) / n
+                f["syn_trouve"] = 1.0
+            if q and not unknown and q <= s["stems"] | same:
+                f["phr_complete"] = 1.0                # la phrase reprend toute la question
             f[f"pos:{min(j, 4)}"] = 1.0
             for sh in s["shapes"]:
                 f["f:" + sh] = 1.0
@@ -144,7 +166,11 @@ class TrainedReader:
         parsed, w = parse_blocks(blocks), self.weights
         top, top_score = None, self.margin             # l'option « refuser » vaut 0, plus la marge
         for i, s, f in features(question, parsed, self.generic):
+            if "sujet_inconnu" in f:
+                return None
             score = sum(w.get(k, 0.0) * v for k, v in f.items())
+            if "inconnus:0" not in f:
+                score -= CAUTION
             if score > top_score:
                 top, top_score = (s["text"], parsed[i]["ref"], score), score
         return top

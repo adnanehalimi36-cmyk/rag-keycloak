@@ -70,7 +70,14 @@ def login(page, username, note):
     page.wait_for_selector("#ask-form")
 
 
+def switch_user(page):
+    page.click("#account-btn")
+    page.click("#account-menu >> text=Changer d'utilisateur")
+
+
 def ask(page, question, strategies=("prefilter",)):
+    if page.locator("#new-question").is_visible():
+        page.click("#new-question")
     for box in page.query_selector_all("input[name=strategy]"):
         if box.is_checked() != (box.get_attribute("value") in strategies):
             box.evaluate("e => e.click()")
@@ -110,7 +117,7 @@ def main():
 
         page.mouse.wheel(0, -2000)
         caption(page, "3. Changer d'utilisateur : déconnexion Keycloak, puis connexion de Jade", 2500)
-        page.click("text=Changer d'utilisateur")
+        switch_user(page)
         login(page, "jade.stagiaire", "Jade est stagiaire : aucun département, habilitation 1 (public)")
         caption(page, "4. Jade pose EXACTEMENT la même question")
         ask(page, Q_SECRET)
@@ -131,7 +138,7 @@ def main():
 
         page.mouse.wheel(0, -2000)
         caption(page, "7. La direction consulte le journal des accès", 2500)
-        page.click("text=Changer d'utilisateur")
+        switch_user(page)
         login(page, "ines.direction", "Inès, directrice générale (rôle direction)")
         page.click("text=Journal des accès")
         page.click("#load-audit")

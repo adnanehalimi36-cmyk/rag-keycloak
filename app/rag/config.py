@@ -32,6 +32,8 @@ class Settings:
     llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "qwen2.5:3b"))
     llm_temperature: float = field(default_factory=lambda: float(_env("LLM_TEMPERATURE", "0")))
     llm_num_ctx: int = field(default_factory=lambda: int(_env("LLM_NUM_CTX", "4096")))
+    # nombre de coeurs utilisés par Ollama ; 0 = Ollama choisit
+    llm_num_thread: int = field(default_factory=lambda: int(_env("LLM_NUM_THREAD", "0")))
     ollama_url: str = field(default_factory=lambda: _env("OLLAMA_URL", "http://localhost:11434"))
     seed: int = field(default_factory=lambda: int(_env("SEED", "42")))
     # Recherche

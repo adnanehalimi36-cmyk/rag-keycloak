@@ -1,6 +1,7 @@
 # Pile complète : Keycloak + Qdrant + Ollama + ingestion + application.
 # Lancement : ./run.sh (Linux, macOS) ou .\run.ps1 (Windows) ; ajouter --leger / -Leger pour le mode léger.
 # Mode complet : COMPOSE_PROFILES=llm dans .env (Ollama, bge-m3, qwen2.5:3b).
+# Mode petit PC : COMPOSE_PROFILES=llm, EMBED_BACKEND=hashing, LLM_BACKEND=ollama-guide, LLM_MODEL=qwen2.5:0.5b (8 Go de mémoire).
 # Mode léger   : COMPOSE_PROFILES vide, EMBED_BACKEND=hashing, LLM_BACKEND=extractive (aucun modèle à télécharger).
 name: rag-keycloak
 
@@ -40,8 +41,12 @@ services:
   ollama:
     image: ollama/ollama:0.13.5
     profiles: ["llm"]
+    environment:
+      OLLAMA_KEEP_ALIVE: 3h             # garde le modèle en mémoire entre deux questions
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: ${OLLAMA_MAX_LOADED_MODELS:-2}
     volumes: [ollama_data:/root/.ollama]
-    ports: ["11434:11434"]
+    ports: ["127.0.0.1:11434:11434"]    # Ollama n'a pas d'authentification : cette machine seulement
     # Avec une carte NVIDIA, décommenter :
     # deploy: {resources: {reservations: {devices: [{driver: nvidia, count: all, capabilities: [gpu]}]}}}
 
@@ -53,7 +58,7 @@ services:
       OLLAMA_HOST: http://ollama:11434
     entrypoint: ["/bin/sh", "-c"]
     command:
-      - "until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull ${EMBED_MODEL:-bge-m3} && ollama pull ${LLM_MODEL:-qwen2.5:3b}"
+      - "until ollama list >/dev/null 2>&1; do sleep 2; done; if [ \"${EMBED_BACKEND:-ollama}\" = ollama ]; then ollama pull ${EMBED_MODEL:-bge-m3}; fi && ollama pull ${LLM_MODEL:-qwen2.5:3b}"
     restart: "no"
 
   ingest:               # indexe le corpus dans Qdrant puis s'arrête

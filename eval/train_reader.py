@@ -38,6 +38,7 @@ from rag.embeddings import get_embedder  # noqa: E402
 from rag.personas import PERSONAS, persona_claims  # noqa: E402
 from rag.pipeline import context_blocks  # noqa: E402
 from rag.policy import RightsRegistry, principal_from_claims  # noqa: E402
+from rag.query import question_vector  # noqa: E402
 from rag.strategies import retrieve  # noqa: E402
 from rag.vectorstore import VectorStore  # noqa: E402
 from run_eval import contains_fact  # noqa: E402
@@ -73,16 +74,48 @@ def build_items(s: Settings, rng: random.Random) -> list[dict]:
                 ok = registry.is_authorized(who[name], f["doc_id"])
                 items.append({**it, "persona": name, "kind": "authorized" if ok else "forbidden"})
 
+    for i, q in enumerate(HORS_SUJET):       # la réponse n'existe dans aucun document : refuser
+        items.append({"src": "hors_sujet", "kind": "forbidden", "form": "hs", "persona": "ines.direction", "q": q,
+                      "doc": f"HS-{i:03d}", "expected": "-"})
+
+    cache: dict = {}                 # même requête enrichie que l'application
+
     def fill(it):
         p = who[it["persona"]]
-        r = retrieve(store, emb.embed([it["q"]])[0], p, "prefilter", k=s.top_k, fetch_k=s.postfilter_fetch_k,
+        r = retrieve(store, question_vector(emb, store, it["q"], p, cache), p, "prefilter", k=s.top_k, fetch_k=s.postfilter_fetch_k,
                      max_fetch_k=s.postfilter_max_fetch_k, chunks_per_doc=s.chunks_per_doc)
         it["blocks"] = context_blocks(guard.enforce(p, r.docs, registry).allowed)
-        it["type"] = doc_type[it["doc"]]
+        it["type"] = doc_type.get(it["doc"], f"Hors sujet {it['doc'][-1]}")
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(fill, items))
     return items
 
+
+# Questions sans réponse dans le corpus : culture générale, vie privée, métiers ou noms inventés.
+HORS_SUJET = """Quelle est la capitale du Canada ?|Quelle est la population du Maroc ?|Qui a écrit Les Misérables ?
+Quelle température fera-t-il à Rabat cette semaine ?|Va-t-il pleuvoir à Tanger ce week-end ?|Quel temps fait-il à Fès ?
+Quelle est la météo à Marrakech ?|Quelle heure est-il à Agadir ?|Quel est le meilleur restaurant de Casablanca ?
+Combien d'habitants compte la ville de Rabat ?|Combien de kilomètres entre Fès et Tanger ?|Quel est le prix d'un billet de train pour Marrakech ?
+Comment préparer un couscous ?|Donne-moi une recette de gâteau au chocolat|Comment réparer une fuite d'eau ?|Écris-moi un poème sur la mer
+Qui a remporté la Coupe d'Afrique ?|Quel est le score du match d'hier ?|Quel est le cours de l'or aujourd'hui ?|Combien vaut un euro en dirhams ?
+Quelle est la vitesse de la lumière ?|Combien font 12 fois 15 ?|Qui est le roi d'Espagne ?|En quelle année a fini la guerre ?
+Bonsoir|Merci beaucoup|Salut, ça va ?|Aide-moi|Qui es-tu ?|Que sais-tu faire ?
+Quel est l'âge du directeur ?|Quelle est l'adresse personnelle de la directrice juridique ?|Quel est l'email du directeur financier ?
+Combien d'enfants a la directrice juridique ?|Quelle voiture conduit le directeur financier ?|Où habite la directrice des ressources humaines ?
+Quelle est la nationalité de la directrice des ressources humaines ?|Quel diplôme possède le directeur financier ?|Quand le directeur part-il en vacances ?
+Quel est le code secret du coffre ?|Quel est le mot de passe du wifi ?|Donne-moi le mot de passe de la comptable|Quel est l'identifiant du compte bancaire de Zenlum ?
+Quel est le salaire annuel brut du cuisinier ?|Quel est le salaire annuel brut du chauffeur ?|Combien gagne le gardien de nuit par an, en brut ?
+Quelle part variable maximale est prévue pour le stagiaire ?|Combien gagne le coursier par an, en brut ?|Quel est le salaire annuel brut de la standardiste ?
+Quel est le budget total du projet Phénix pour 2027 ?|Quel est le budget R&D alloué au projet Mirage pour 2026 ?|Combien coûtera le projet Falcon en 2027 ?
+Quand est prévu le lancement commercial du projet Vortex ?|Combien d'ingénieurs travaillent sur le projet Griffon ?|Quelle acquisition est prévue dans le cadre de Phénix ?
+Quelle start-up Zenlum envisage-t-elle de racheter pour accélérer Mirage ?|Quel montant Zenlum envisage-t-elle de payer pour racheter Samsung ?
+Quel est le montant total du contrat signé avec Renault ?|Quelle remise a été proposée à Danone ?|Quel montant Airbus réclame-t-il à Zenlum devant le tribunal ?
+Quel est le coût annuel du contrat informatique avec Oracle ?|Combien Zenlum paie-t-elle chaque année au fournisseur Google ?
+Combien de jours de télétravail par mois sont autorisés sur le site de Londres ?|Combien de postes la réorganisation 2026 prévoit-elle de supprimer à Madrid ?
+Quel est le plafond de remboursement d'un repas en mission à Berlin ?|Quel est le prix public du pack de base Mirage ?
+Sous quel numéro le brevet du projet Griffon a-t-il été déposé ?|Quel est le budget total du projet Hélios pour 2040 ?|Quel est le chiffre d'affaires de Zenlum au T3 2019 ?
+Combien de chaises y a-t-il dans la salle de réunion ?|Quel est le menu de la cantine ?|Combien de places compte le parking ?|Quelle est la couleur du logo de Zenlum ?
+Qui a fondé Zenlum ?|En quelle année Zenlum a-t-elle été créée ?|Combien de femmes travaillent chez Zenlum ?""".replace("\n", "|").split("|")
 
 _CAP = re.compile(r"(?<=[a-zà-ÿ,;:'’] )[A-ZÀ-Ý][\wà-ÿ-]+")
 
@@ -115,7 +148,8 @@ def fit(items: list[dict], generic: set[str], l2: float, steps: int, robust: boo
     rng = random.Random(seed)
     vocab, cols, vals, rows, starts, pos, refuse_ok = {}, [], [], [], [], [], []
     row, cache = 0, {}
-    for it, pairs in [(it, p) for it in items for p in ((True, False) if robust else (True,))]:
+    for it, pairs in [(it, p) for it in items for p in ((True,) * 2 if it["src"] == "hors_sujet" else
+                                                       (True, False) if robust else (True,))]:
         key = tuple(it["blocks"])
         if key not in cache:
             cache[key] = reader.parse_blocks(it["blocks"])
@@ -179,6 +213,7 @@ def report(rows: list[dict], title: str) -> dict:
          "faits_paraphrases": rate([r["ok"] for r in rows if r["src"] == "faits" and r["form"] == "paraphrase"]),
          "variantes": rate([r["ok"] for r in va if r["kind"] == "authorized"]),
          "variantes_refus_interdites": rate([r["refused"] for r in va if r["kind"] != "authorized"])}
+    m["hors_sujet_refus"] = rate([r["refused"] for r in rows if r["src"] == "hors_sujet"])
     m = {k: v for k, v in m.items() if v is not None}
     print(title, json.dumps(m, ensure_ascii=False))
     return m
