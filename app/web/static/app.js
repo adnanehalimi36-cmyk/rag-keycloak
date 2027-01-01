@@ -41,6 +41,12 @@ const STRAT = {
   postfilter_adaptive: { tag: "B′", cls: "b", title: "Filtre après, adaptatif", brief: "Adaptatif", short: "B′" },
   baseline: { tag: "!", cls: "x", title: "Sans filtre (non sûr)", brief: "Sans filtre", short: "Sans filtre" },
 };
+// Qui a écrit la réponse : un LLM (son nom est affiché) ou le lecteur, qui cite sans rédiger
+const AUTHOR_WORDS = {
+  lecteur: "passage exact du document, cité tel quel",
+  refus: "aucune réponse trouvée dans ces documents",
+  "extractive-trained": "passage exact du document, cité tel quel",
+};
 const DECISIONS = {
   reponse_contexte_autorise: ["Contexte autorisé", "ok"],
   refus_aucun_document_autorise: ["Refus", "refuse"],
@@ -56,7 +62,7 @@ function isAuthorized(user, src) {
   return (src.departments || []).some((d) => (user.departments || []).includes(d));
 }
 
-function fmtMs(v) { return v === undefined || v === null ? "" : (v < 10 ? v.toFixed(1) : Math.round(v)) + " ms"; }
+function fmtMs(v) { return v === undefined || v === null ? "" : v >= 1000 ? (v / 1000).toFixed(1).replace(".", ",") + " s" : (v < 10 ? v.toFixed(1) : Math.round(v)) + " ms"; }
 
 // Remplace « [RD-003] » par une étiquette de citation, sans innerHTML.
 function answerNode(text, refusal) {
@@ -128,7 +134,8 @@ function renderResult(data) {
   else traceStep(trace, data.guard_violations ? "bad" : "", "Garde-fou",
     data.guard_violations ? `${data.guard_violations} bloqué(s)` : `${data.sources.length} document${data.sources.length > 1 ? "s" : ""} revérifié${data.sources.length > 1 ? "s" : ""}, 0 bloqué`);
   if (refused) traceStep(trace, "skip", "Modèle", "non appelé : aucun document autorisé");
-  else traceStep(trace, unsafe && forbidden.length ? "bad" : "", "Modèle", "réponse générée", t.llm_ms);
+  else traceStep(trace, unsafe && forbidden.length ? "bad" : "", data.author === "lecteur" || data.author === "refus" ? "Lecteur" : "LLM",
+    AUTHOR_WORDS[data.author] || `réponse rédigée par ${data.author}`, t.llm_ms);
   detail.appendChild(trace);
 
   // Documents envoyés au modèle
@@ -193,53 +200,130 @@ async function ask(question, strategy) {
 }
 
 // ------------------------------------------------------------------ navigation
+const byId = (id) => document.getElementById(id);
+// L'assistant et le profil portent leur propre titre : le bandeau commun y est masqué.
 const VIEWS = {
-  assistant: ["Assistant", "Posez une question : seuls vos documents autorisés sont consultés."],
+  assistant: null,
+  profil: null,
+  questions: ["Questions", "Choisissez une question : la réponse s'affiche aussitôt."],
   journal: ["Journal des accès", "Réservé à la direction : qui a demandé quoi, avec quels documents."],
   regles: ["Règles d'accès", "Comment vos droits sont appliqués, à chaque requête."],
 };
 function showView(name) {
+  document.body.dataset.view = name;
   document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== "view-" + name; });
   document.querySelectorAll(".nav-item").forEach((b) => {
     const on = b.dataset.view === name;
     b.classList.toggle("active", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
-  const [title, sub] = VIEWS[name];
-  document.getElementById("view-title").textContent = title;
-  document.getElementById("view-sub").textContent = sub;
+  byId("account-btn").classList.toggle("active", name === "profil");
+  byId("topbar").hidden = !VIEWS[name];
+  if (VIEWS[name]) {
+    byId("view-title").textContent = VIEWS[name][0];
+    byId("view-sub").textContent = VIEWS[name][1];
+  }
+  toggleMenu(false);
+  window.scrollTo(0, 0);
   if (name === "journal") loadAudit();
+  if (name === "profil") renderSession();
 }
-document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => showView(b.dataset.view)));
+// Deux temps : la question seule à l'écran (« ask »), puis sa réponse (« answer »).
+function setPhase(phase) {
+  document.body.dataset.phase = phase;
+  byId("ask-stage").hidden = phase !== "ask";
+  byId("answer-stage").hidden = phase !== "answer";
+  window.scrollTo(0, 0);
+}
+function newQuestion(keep) {
+  showView("assistant");
+  setPhase("ask");
+  const q = byId("question");
+  if (!keep) q.value = "";
+  q.focus();
+}
+document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => {
+  // Un second clic sur « Assistant » ramène à une question vide.
+  if (b.dataset.view === "assistant" && document.body.dataset.view === "assistant") newQuestion();
+  else showView(b.dataset.view);
+}));
+document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.go === "assistant") newQuestion(); else showView(b.dataset.go);
+}));
 
-document.querySelectorAll(".bar i[data-pct]").forEach((s) => {
-  requestAnimationFrame(() => { s.style.width = s.dataset.pct + "%"; });
-});
+// ------------------------------------------------------------------ compte : menu et déconnexion
+function toggleMenu(open) {
+  byId("account-menu").hidden = !open;
+  byId("account-btn").setAttribute("aria-expanded", String(open));
+}
+if (byId("account")) {
+  byId("account-btn").addEventListener("click", () => toggleMenu(byId("account-menu").hidden));
+  document.addEventListener("click", (ev) => { if (!byId("account").contains(ev.target)) toggleMenu(false); });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !byId("account-menu").hidden) { toggleMenu(false); byId("account-btn").focus(); }
+  });
+  // Les liens restent de vrais liens : sans script, la déconnexion fonctionne quand même.
+  const bye = byId("bye");
+  document.querySelectorAll("[data-logout]").forEach((a) => a.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    toggleMenu(false);
+    bye.showModal();
+  }));
+  byId("bye-stay").addEventListener("click", () => bye.close());
+  bye.addEventListener("click", (ev) => { if (ev.target === bye) bye.close(); });
+}
 
 // ------------------------------------------------------------------ assistant
 const form = document.getElementById("ask-form");
 const historyItems = [];
+const session = { asked: 0, docs: new Set() };
+let run = 0;                                   // seule la dernière demande a le droit de s'afficher
 
 function addHistory(question) {
-  if (historyItems.includes(question)) return;
+  const known = historyItems.indexOf(question);
+  if (known >= 0) historyItems.splice(known, 1);
   historyItems.unshift(question);
   const box = document.getElementById("history-box");
   const ol = document.getElementById("history");
-  ol.replaceChildren(...historyItems.slice(0, 8).map((q) => {
-    const li = el("li");
-    const b = el("button", null, q);
-    b.type = "button";
-    b.addEventListener("click", () => { document.getElementById("question").value = q; form.requestSubmit(); });
-    li.appendChild(b);
-    return li;
-  }));
-  box.hidden = false;
+  // La question affichée en titre n'est pas répétée dans la liste.
+  ol.replaceChildren(...historyItems.slice(1, 9).map(historyEntry));
+  box.hidden = historyItems.length < 2;
+}
+function historyEntry(question) {
+  const li = el("li");
+  const b = el("button", null, question);
+  b.type = "button";
+  b.addEventListener("click", () => askNow(question));
+  li.appendChild(b);
+  return li;
+}
+function askNow(question) {
+  byId("question").value = question;
+  showView("assistant");
+  form.requestSubmit();
+}
+
+// Profil : ce qui a été fait depuis l'ouverture de la page (rien n'est enregistré ici).
+function renderSession() {
+  const box = byId("pf-session");
+  const dl = el("dl", "counts");
+  [["question" + (session.asked > 1 ? "s posées" : " posée"), session.asked],
+    ["document" + (session.docs.size > 1 ? "s consultés" : " consulté"), session.docs.size]].forEach(([label, n]) => {
+    const d = el("div");
+    d.appendChild(el("dt", null, label));
+    d.appendChild(el("dd", null, String(n)));
+    dl.appendChild(d);
+  });
+  const ol = el("ol", "recent");
+  ol.replaceChildren(...historyItems.slice(0, 3).map(historyEntry));
+  box.replaceChildren(dl, historyItems.length ? ol : el("p", "muted", "Vos prochaines questions apparaîtront ici."));
 }
 
 if (form) {
-  const qInput = document.getElementById("question");
-  document.querySelectorAll(".example").forEach((b) =>
-    b.addEventListener("click", () => { qInput.value = b.dataset.q; qInput.focus(); }));
+  const qInput = byId("question");
+  document.querySelectorAll(".example").forEach((b) => b.addEventListener("click", () => askNow(b.dataset.q)));
+  byId("new-question").addEventListener("click", () => newQuestion());
+  byId("edit-question").addEventListener("click", () => newQuestion(true));
   qInput.addEventListener("keydown", (ev) => {
     if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); form.requestSubmit(); }
   });
@@ -251,10 +335,13 @@ if (form) {
     const results = document.getElementById("results");
     const btn = document.getElementById("submit");
     if (!question) { qInput.focus(); return; }
-    if (!strategies.length) {
-      results.replaceChildren(el("div", "result error", "Cochez au moins une stratégie."));
-      return;
-    }
+    const warn = byId("ask-error");
+    warn.hidden = strategies.length > 0;
+    if (!strategies.length) { setPhase("ask"); warn.textContent = "Cochez au moins une stratégie."; return; }
+    const mine = ++run;
+    byId("asked-question").textContent = question;
+    setPhase("answer");
+    byId("asked-question").focus({ preventScroll: true });
     results.dataset.n = strategies.length;
     results.replaceChildren(...strategies.map(() => el("div", "skeleton")));
     btn.disabled = true;
@@ -264,14 +351,18 @@ if (form) {
       const all = [];
       for (const s of strategies) {            // séquentiel : latences comparables
         const data = await ask(question, s);
+        if (mine !== run) return;
         if (data) all.push(data);
       }
       const cards = all.map(renderResult);
       results.replaceChildren(...(all.length > 1 ? [renderCompare(all)] : []), ...cards);
       addHistory(question);
+      session.asked += 1;
+      all.forEach((d) => d.sources.forEach((s) => session.docs.add(s.doc_id)));
     } catch (e) {
-      results.replaceChildren(el("div", "result error", e.message));
+      if (mine === run) results.replaceChildren(el("div", "result error", e.message));
     } finally {
+      if (mine !== run) return;
       btn.disabled = false;
       btn.classList.remove("loading");
       btn.querySelector(".label").textContent = "Demander";
@@ -285,12 +376,6 @@ let bankAll = [];
 let bankShown = BANK_PAGE;
 
 const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-function askFromBank(question) {
-  document.getElementById("question").value = question;
-  form.requestSubmit();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
 
 function bankMatches() {
   const terms = fold(document.getElementById("bank-search").value).split(/\s+/).filter(Boolean);
@@ -312,7 +397,7 @@ function renderBank() {
     b.appendChild(el("span", "bank-q", q.question));
     b.appendChild(el("span", "bank-dept", q.department));
     b.appendChild(el("span", "lvl " + q.level.toLowerCase(), q.level));
-    b.addEventListener("click", () => askFromBank(q.question));
+    b.addEventListener("click", () => askNow(q.question));
     li.appendChild(b);
     return li;
   });
@@ -328,16 +413,31 @@ async function loadBank() {
   const r = await fetch("/api/questions", { credentials: "same-origin" });
   if (!r.ok) return;
   bankAll = (await r.json()).map((q) => ({ ...q, folded: fold(q.question) }));
-  if (!bankAll.length) return;                 // aucun document lisible : rien à proposer
+  if (!bankAll.length) { byId("bank-none").hidden = false; return; }   // aucun document lisible
   box.hidden = false;
-  const jump = document.getElementById("bank-jump");
-  jump.textContent = `Voir les ${bankAll.length} questions`;
-  jump.hidden = false;
-  jump.addEventListener("click", () => {
-    box.scrollIntoView({ behavior: "smooth", block: "start" });
-    document.getElementById("bank-search").focus({ preventScroll: true });
-  });
+  byId("bank-jump-label").textContent = `Choisir parmi ${bankAll.length} questions prêtes`;
+  byId("nav-count").textContent = bankAll.length;
+  renderReach();
   renderBank();
+}
+
+// Profil : nombre de questions par niveau de confidentialité.
+function renderReach() {
+  const counts = Object.keys(LEVEL_NUM).map((name) => [name, bankAll.filter((q) => q.level === name).length]);
+  const max = Math.max(...counts.map(([, n]) => n));
+  const ul = el("ul", "reach");
+  counts.forEach(([name, n]) => {
+    const li = el("li");
+    li.appendChild(el("span", null, name));
+    const bar = el("span", "bar");
+    const fill = el("i", "l" + LEVEL_NUM[name]);
+    fill.style.width = (100 * n) / max + "%";
+    bar.appendChild(fill);
+    li.appendChild(bar);
+    li.appendChild(el("b", null, String(n)));
+    ul.appendChild(li);
+  });
+  byId("pf-questions").replaceChildren(ul);
 }
 
 if (form) {
@@ -346,7 +446,7 @@ if (form) {
   document.getElementById("bank-more").addEventListener("click", () => { bankShown += 4 * BANK_PAGE; renderBank(); });
   document.getElementById("bank-random").addEventListener("click", () => {
     const rows = bankMatches();
-    askFromBank(rows[Math.floor(Math.random() * rows.length)].question);
+    askNow(rows[Math.floor(Math.random() * rows.length)].question);
   });
   loadBank();
 }
